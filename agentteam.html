@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemoForge · AgentTeam Live</title>
+<meta name="description" content="Watch 6 LLM Agents + 6 Skills collaborate to turn a customer brief into a live prototype URL in 30 simulated minutes.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f;
+    --bg-elev: #13131a;
+    --bg-card: #1a1a24;
+    --border: #2a2a36;
+    --text: #f5f5f7;
+    --text-2: #a1a1aa;
+    --text-3: #6b6b75;
+    --accent: #a78bfa;
+    --accent-2: #38bdf8;
+    --accent-3: #f472b6;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-lg: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    font-family: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  code, pre, .mono { font-family: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; }
+
+  /* Top Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,15,0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 15px; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: flex; align-items: center; justify-content: center;
+    color: #0a0a0f; font-weight: 800; font-size: 12px; letter-spacing: -0.5px;
+  }
+  .brand-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-2); }
+  .brand-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 100px;
+    background: rgba(167,139,250,0.12);
+    color: var(--accent); font-weight: 600; font-size: 11px;
+    border: 1px solid rgba(167,139,250,0.25);
+  }
+  .pulse {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(52,211,153,0.7);
+    animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(52,211,153,0); }
+    100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 32px 40px;
+    background: radial-gradient(ellipse 800px 400px at 50% 0%, rgba(167,139,250,0.15), transparent 70%),
+                radial-gradient(ellipse 600px 300px at 80% 30%, rgba(56,189,248,0.08), transparent 70%);
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(167,139,250,0.12);
+    color: var(--accent);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(167,139,250,0.25);
+  }
+  .hero h1 {
+    font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, #f5f5f7 0%, #a1a1aa 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub {
+    font-size: 19px; color: var(--text-2); font-weight: 500;
+    max-width: 720px; margin: 0 auto 32px; letter-spacing: -0.01em;
+  }
+  .hero .formula {
+    display: inline-block;
+    padding: 14px 24px; border-radius: var(--radius-lg);
+    background: var(--bg-elev); border: 1px solid var(--border);
+    font-size: 15px; color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .hero .formula b { color: var(--accent); font-weight: 600; }
+  .hero .formula .arrow { color: var(--text-3); margin: 0 8px; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* Section header */
+  .section { margin: 80px 0; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 32px; gap: 24px; flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-size: 32px; font-weight: 700; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-head h2 .num {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0a0a0f; font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .section-head .sub { color: var(--text-2); font-size: 14px; }
+
+  /* Agent Team */
+  .team {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+  }
+  @media (max-width: 1100px) { .team { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px)  { .team { grid-template-columns: repeat(2, 1fr); } }
+  .agent {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative; overflow: hidden;
+  }
+  .agent::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .agent.idle { opacity: 0.65; }
+  .agent.idle::before { transform: scaleX(0); }
+  .agent.working {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(167,139,250,0.2);
+    opacity: 1;
+  }
+  .agent.working::before { transform: scaleX(1); }
+  .agent.done {
+    border-color: var(--green);
+    opacity: 1;
+  }
+  .agent.done::before { background: var(--green); transform: scaleX(1); }
+  .agent-avatar {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--bg-elev);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 14px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .agent.working .agent-avatar {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: var(--accent);
+    transform: scale(1.05);
+  }
+  .agent.done .agent-avatar { background: rgba(52,211,153,0.15); border-color: var(--green); }
+  .agent-name {
+    font-size: 11px; color: var(--text-3); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .agent-role {
+    font-size: 16px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px;
+  }
+  .agent-skill {
+    font-size: 11px; color: var(--text-2);
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 6px; background: rgba(255,255,255,0.04);
+    border-radius: 4px; display: inline-block; margin-bottom: 12px;
+  }
+  .agent-io {
+    font-size: 12px; color: var(--text-2);
+    border-top: 1px solid var(--border);
+    padding-top: 10px; margin-top: 10px;
+  }
+  .agent-io .io-row { display: flex; gap: 6px; margin-bottom: 4px; }
+  .agent-io .io-label {
+    color: var(--text-3); font-weight: 600; min-width: 32px;
+    text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+  .agent-io .io-value { color: var(--text); flex: 1; }
+  .agent-status {
+    position: absolute; top: 12px; right: 12px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--text-3);
+  }
+  .agent.working .agent-status {
+    background: var(--accent);
+    animation: status-pulse 1s ease-in-out infinite;
+  }
+  .agent.done .agent-status { background: var(--green); }
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* Controls */
+  .controls {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin: 24px 0 0;
+    flex-wrap: wrap;
+  }
+  .controls label {
+    font-size: 12px; color: var(--text-3); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .controls select {
+    flex: 1; min-width: 280px;
+    padding: 10px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .controls select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .btn {
+    padding: 10px 24px; border: 0; border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #0a0a0f; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(167,139,250,0.3); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-secondary {
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg-card); box-shadow: none; }
+
+  /* Live console */
+  .console {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 16px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  }
+  .console-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px; color: var(--text-3);
+  }
+  .console-dots { display: flex; gap: 6px; }
+  .console-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .console-dots span:nth-child(1) { background: #ff5f57; }
+  .console-dots span:nth-child(2) { background: #febc2e; }
+  .console-dots span:nth-child(3) { background: #28c840; }
+  .console-body {
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--text-2);
+    min-height: 280px; max-height: 380px;
+    overflow-y: auto;
+  }
+  .console-line { margin-bottom: 6px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .console-line .ts { color: var(--text-3); margin-right: 8px; }
+  .console-line .tag { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+  .console-line .tag-mgr { background: rgba(167,139,250,0.2); color: var(--accent); }
+  .console-line .tag-des { background: rgba(244,114,182,0.2); color: var(--accent-3); }
+  .console-line .tag-bak { background: rgba(56,189,248,0.2); color: var(--accent-2); }
+  .console-line .tag-fnt { background: rgba(52,211,153,0.2); color: var(--green); }
+  .console-line .tag-qa  { background: rgba(251,191,36,0.2); color: var(--amber); }
+  .console-line .tag-dvo { background: rgba(248,113,113,0.2); color: var(--red); }
+  .console-line .tag-sys { background: rgba(255,255,255,0.06); color: var(--text-3); }
+  .console-line.sub-step { padding-left: 24px; color: var(--text-3); font-size: 12px; }
+  .console-line.sub-step .ts { font-size: 11px; }
+  .console-line.sub-step .tag { background: transparent; color: var(--text-3); font-size: 11px; padding: 0; margin-right: 4px; }
+  .console-line .msg { color: var(--text); }
+
+  /* Result banner */
+  .result {
+    margin-top: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(56,189,248,0.08));
+    border: 1px solid var(--green);
+    border-radius: var(--radius);
+    display: none;
+  }
+  .result.show { display: block; animation: slide-in 0.4s ease; }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .result-head {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--green); font-weight: 700; font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .result-url {
+    font-family: 'JetBrains Mono', monospace; font-size: 15px;
+    color: var(--accent-2);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 14px; background: rgba(0,0,0,0.4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .result-url:hover { border-color: var(--accent-2); }
+  .result-meta {
+    display: flex; gap: 24px; margin-top: 14px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-2);
+  }
+  .result-meta .stat { display: flex; align-items: center; gap: 6px; }
+  .result-meta .stat b { color: var(--text); font-weight: 700; }
+
+  /* Skills */
+  .skills {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .skills { grid-template-columns: 1fr; } }
+  .skill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    transition: border-color 0.2s;
+  }
+  .skill:hover { border-color: var(--accent-2); }
+  .skill-id {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--accent-2); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .skill-name {
+    font-size: 15px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px;
+  }
+  .skill-desc {
+    font-size: 13px; color: var(--text-2);
+    line-height: 1.55;
+  }
+  .skill-owned {
+    margin-top: 10px; font-size: 11px; color: var(--text-3);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .skill-owned .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); }
+  .skill-owned .own { color: var(--accent); }
+
+  /* Architecture */
+  .arch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 800px) { .arch { grid-template-columns: 1fr; } }
+  .arch-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .arch-card h3 {
+    font-size: 14px; color: var(--text-3); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 14px; font-weight: 700;
+  }
+  .arch-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .arch-row:last-child { border-bottom: 0; }
+  .arch-row .k { color: var(--text-2); }
+  .arch-row .v {
+    color: var(--text); font-weight: 600;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  }
+
+  /* Deliverables */
+  .deliverables {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  }
+  @media (max-width: 800px) { .deliverables { grid-template-columns: repeat(2, 1fr); } }
+  .deliverable {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .deliverable:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .deliverable .num {
+    font-size: 36px; font-weight: 800;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  .deliverable .label { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+  .deliverable .sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 32px 60px;
+    color: var(--text-3); font-size: 13px;
+    margin-top: 80px;
+  }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-inner a { color: var(--text-2); text-decoration: none; }
+  .footer-inner a:hover { color: var(--accent); }
+
+  /* Helper */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="brand-mark">DF</div>
+    <span>DemoForge · AgentTeam</span>
+    <span class="brand-tag"><span class="pulse"></span>Live</span>
+  </div>
+  <div class="brand-meta">
+    <span>6 Agents · 6 Skills · 30 min SLA</span>
+    <a href="https://github.com/nKwYi/demoforge" style="color: var(--text-2); text-decoration: none;">github ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-tag">GOAI · Agent Infra 赛道 · 独立参赛方案</div>
+  <h1>看看 6 个 Agent<br><span class="accent">如何一起把需求变成 URL</span></h1>
+  <p class="sub">客户口述需求 → 6 Agent 串行协作 → 拿到可访问的高保真原型 URL</p>
+  <div class="formula">
+    客户口述需求 <span class="arrow">→</span> <b>30 分钟</b> <span class="arrow">→</span> 可访问的高保真原型 URL
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Team grid -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="num">6</span> 个 Agent 角色</h2>
+      <span class="sub">点下方按钮，看它们如何被串行调度</span>
+    </div>
+    <div class="team" id="team"></div>
+
+    <div class="controls">
+      <label for="scenario">客户需求</label>
+      <select id="scenario">
+        <option value="boba">boba — C 端 H5 · 奶茶店会员系统（毛玻璃 / 橙）</option>
+        <option value="gym">gym — 移动 App · 健身房训练高保真（毛玻璃 / 橙）</option>
+        <option value="saas">saas — B 端 SaaS · 跨境电商后台（新拟态 / 蓝紫）</option>
+        <option value="edu">edu — 教育 · 在线学习平台（新拟态 / 紫）</option>
+        <option value="health">health — 医疗 · 互联网医院（极简 / 蓝）</option>
+        <option value="finance">finance — 金融 · 财富管理（毛玻璃 / 橙）</option>
+        <option value="rental">rental — 租房 · 长租公寓（新拟态 / 蓝）</option>
+        <option value="travel">travel — 旅行 · 周末游（扁平 / 橙）</option>
+        <option value="logistics">logistics — 物流 · 货运跟踪（毛玻璃 / 蓝）</option>
+        <option value="community">community — 社区 · 邻里互动（新拟态 / 橙）</option>
+      </select>
+      <button class="btn" id="runBtn">▶ 跑一遍 Demo</button>
+      <button class="btn btn-secondary" id="resetBtn">⟲ 重置</button>
+    </div>
+
+    <div class="console">
+      <div class="console-head">
+        <div class="console-dots"><span></span><span></span><span></span></div>
+        <span>~/demoforge · team runtime · live</span>
+      </div>
+      <div class="console-body" id="console"></div>
+    </div>
+
+    <div class="result" id="result">
+      <div class="result-head">✅ Demo 跑完 — 交付成功</div>
+      <a class="result-url" id="resultUrl" target="_blank" rel="noopener">https://…</a>
+      <div class="result-meta">
+        <span class="stat">耗时: <b id="resultTime">— s</b></span>
+        <span class="stat">页面: <b>5 个</b></span>
+        <span class="stat">API: <b>20 个</b></span>
+        <span class="stat">组件: <b>15 个</b></span>
+        <span class="stat">文件: <b>100 个</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="num">6</span> 个 Skill 引擎</h2>
+      <span class="sub">每个 Agent 装载一个 Skill，6 个 Skill 拼成完整流水线</span>
+    </div>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="num">⚙</span> 技术栈 & 边界</h2>
+      <span class="sub">零外部 Python 依赖，纯 stdlib</span>
+    </div>
+    <div class="arch">
+      <div class="arch-card">
+        <h3>运行环境</h3>
+        <div class="arch-row"><span class="k">语言</span><span class="v">Python 3.8+ stdlib</span></div>
+        <div class="arch-row"><span class="k">外部依赖</span><span class="v">仅 python-pptx（交付 PPTX）</span></div>
+        <div class="arch-row"><span class="k">前端</span><span class="v">原生 HTML+CSS+JS</span></div>
+        <div class="arch-row"><span class="k">工具网关</span><span class="v">Mock HTTP (stdlib)</span></div>
+        <div class="arch-row"><span class="k">部署</span><span class="v">GitHub Pages</span></div>
+      </div>
+      <div class="arch-card">
+        <h3>AgentTeams 映射</h3>
+        <div class="arch-row"><span class="k">Manager</span><span class="v">hiclaw-manager (官方容器)</span></div>
+        <div class="arch-row"><span class="k">Worker 运行时</span><span class="v">qwenpow / copow</span></div>
+        <div class="arch-row"><span class="k">Team 房间</span><span class="v">demoforge-leader 调度</span></div>
+        <div class="arch-row"><span class="k">通信协议</span><span class="v">Matrix / Element Web</span></div>
+        <div class="arch-row"><span class="k">Skill 注册</span><span class="v">Nacos AI Registry (mock)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables -->
+  <section class="section">
+    <div class="section-head">
+      <h2><span class="num">📦</span> 每次 demo 跑完的产出</h2>
+      <span class="sub">从客户口述到可访问 URL，端到端 30 分钟</span>
+    </div>
+    <div class="deliverables">
+      <div class="deliverable"><div class="num">5</div><div class="label">页面</div><div class="sub">首页 / 列表 / 详情 / 表单 / 我的</div></div>
+      <div class="deliverable"><div class="num">20</div><div class="label">Mock API</div><div class="sub">含假数据 + 错误码</div></div>
+      <div class="deliverable"><div class="num">15</div><div class="label">组件</div><div class="sub">基于设计 Token</div></div>
+      <div class="deliverable"><div class="num">100</div><div class="label">文件</div><div class="sub">HTML+CSS+JS+JSON</div></div>
+      <div class="deliverable"><div class="num">1</div><div class="label">可访问 URL</div><div class="sub">Vercel / Pages 部署</div></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 DemoForge · Apache 2.0</span>
+    <span>
+      <a href="https://github.com/nKwYi/demoforge">代码仓库</a> ·
+      <a href="https://github.com/nKwYi/demoforge/blob/main/CHANGELOG.md">CHANGELOG</a> ·
+      <a href="demoforge.html">技术细节全文档</a> ·
+      <a href="at/AGENTTEAMS_RUNBOOK.md">运行手册</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// ----- Data: 6 agents -----
+const AGENTS = [
+  {
+    id: 'manager', name: 'Manager', role: '需求访谈官',
+    avatar: '🎯', tag: 'MGR',
+    skill: 'skill-requirement-interview',
+    tools: 'mock_brief',
+    io_in: '客户口述需求 + 行业上下文',
+    io_out: '结构化 PRD (JSON)',
+    steps: [
+      '从客户口述中识别行业、人群、核心场景',
+      '主动反问 3-5 个关键缺失信息（业务/技术/边界）',
+      '产出标准化 PRD: persona / 5 页面 / 20 API / 15 组件',
+      '把 PRD 推送给 Designer 开始下游协作'
+    ]
+  },
+  {
+    id: 'designer', name: 'Designer', role: '设计系统官',
+    avatar: '🎨', tag: 'DES',
+    skill: 'skill-design-system-gen',
+    tools: 'mock_brief, mock_reference',
+    io_in: 'PRD + 行业参考设计',
+    io_out: '设计 Token + 组件清单',
+    steps: [
+      '从 PRD 推导视觉风格 (glassmorphism / neomorphism / flat / minimalist)',
+      '选配色心情 (blue / green / purple / orange / red / neutral)',
+      '生成 Design Token: 色板 / 字号 / 圆角 / 阴影 / 间距',
+      '列出 15 个组件清单 (Button / Card / Form / ...)',
+      '把 Token + 清单交付 Frontend 与 Backend Mock'
+    ]
+  },
+  {
+    id: 'backend-mock', name: 'Backend Mock', role: 'Mock API 工程师',
+    avatar: '🔌', tag: 'BAK',
+    skill: 'skill-mock-api-builder',
+    tools: 'mock_brief, mock_database',
+    io_in: 'PRD + 设计 Token',
+    io_out: '20 个 Mock API + 假数据',
+    steps: [
+      '按 PRD 拆 20 个 RESTful API (GET/POST/PUT/DELETE)',
+      '为每个 API 生成假数据 schema 与示例值',
+      '把所有 API 暴露在 mock 网关上 (端口 18089)',
+      '产出 OpenAPI-like 文档给 Frontend 联调'
+    ]
+  },
+  {
+    id: 'frontend', name: 'Frontend', role: '前端工程师',
+    avatar: '💻', tag: 'FNT',
+    skill: 'skill-component-implement',
+    tools: 'mock_brief, mock_reference, mock_database',
+    io_in: '设计 Token + 组件清单 + Mock API',
+    io_out: '5 个页面 + 15 个组件 (HTML+CSS+JS)',
+    steps: [
+      '基于 Token 实现 15 个组件 (Button / Card / Modal / ...)',
+      '按 PRD 拼装 5 个页面: 首页 / 列表 / 详情 / 表单 / 我的',
+      '对接 20 个 Mock API 注入假数据',
+      '输出纯 HTML+CSS+JS, 无构建步骤',
+      '提交给 QA Reviewer 做视觉回归'
+    ]
+  },
+  {
+    id: 'qa-reviewer', name: 'QA Reviewer', role: '视觉回归官',
+    avatar: '🔍', tag: 'QA',
+    skill: 'skill-visual-diff-review',
+    tools: 'mock_probe, mock_screenshot, mock_reference',
+    io_in: '5 个页面 + 行业参考设计',
+    io_out: '通过 / 修复建议',
+    steps: [
+      '用 mock_screenshot 对每个页面截图',
+      '与 mock_reference 中的行业参考对比',
+      '检查色板/字号/间距/圆角是否严格匹配 Token',
+      '出具通过 / 列出 1-3 条修复建议',
+      '若不通过, 把建议发回 Frontend 迭代'
+    ]
+  },
+  {
+    id: 'devops', name: 'DevOps', role: '一键部署官',
+    avatar: '🚀', tag: 'DVO',
+    skill: 'skill-deploy-preview',
+    tools: 'mock_repo, mock_ci, mock_hosting',
+    io_in: '通过 QA 的页面产物',
+    io_out: '可访问 URL + QR 码',
+    steps: [
+      '把 100 个文件推送到 mock_repo 触发 mock CI',
+      'CI 跑构建 (无需真实构建, 静态托管即可)',
+      '部署到 mock_hosting (Vercel / Pages 模拟)',
+      '生成可访问 URL + 二维码',
+      '把 URL 推回 Manager 房间交付给客户'
+    ]
+  }
+];
+
+// ----- Data: 6 skills -----
+const SKILLS = [
+  { id: 'skill-requirement-interview', name: '需求访谈', desc: '从客户口述中提取行业、人群、核心场景，主动反问缺失信息，产出结构化 PRD。', owner: 'Manager' },
+  { id: 'skill-design-system-gen',     name: '设计系统生成', desc: '从 PRD 推导视觉风格 + 配色，输出 Design Token (色板/字号/圆角/阴影/间距) + 组件清单。', owner: 'Designer' },
+  { id: 'skill-mock-api-builder',      name: 'Mock API 工厂', desc: '按 PRD 自动拆 20 个 RESTful API，生成假数据 schema 与示例值，暴露在 mock 网关。', owner: 'Backend Mock' },
+  { id: 'skill-component-implement',   name: '组件化实现', desc: '基于 Token + 组件清单产出 15 个组件 + 5 个页面，纯 HTML+CSS+JS 无构建。', owner: 'Frontend' },
+  { id: 'skill-visual-diff-review',    name: '视觉回归', desc: '截图对比行业参考，校验色板/字号/间距/圆角严格匹配 Token，出具通过或修复建议。', owner: 'QA Reviewer' },
+  { id: 'skill-deploy-preview',        name: '一键部署', desc: '触发 mock CI，构建静态产物，部署到 mock hosting，输出可访问 URL + 二维码。', owner: 'DevOps' }
+];
+
+// ----- Data: scenarios (subset of e2e output) -----
+const SCENARIOS = {
+  boba:        { brand: 'BobaGo',   url: 'https://bobago-59c168ef.vercel.app',   tag: 'C 端 H5' },
+  gym:         { brand: 'FitPulse', url: 'https://fitpulse-afdc1bcb.vercel.app',  tag: '移动 App' },
+  saas:        { brand: 'GlobalGo', url: 'https://globalgo-2bc8d214.vercel.app', tag: 'B 端 SaaS' },
+  edu:         { brand: 'LearnFlow',url: 'https://learnflow-7a5dfad9.vercel.app',tag: '教育' },
+  health:      { brand: 'MediCare', url: 'https://medicare-095e488d.vercel.app', tag: '医疗' },
+  finance:     { brand: 'WealthNest',url:'https://wealthnest-b570d80f.vercel.app',tag:'金融' },
+  rental:      { brand: 'HomeBase', url: 'https://homebase-149b0b4a.vercel.app', tag: '租房' },
+  travel:      { brand: 'Voyago',   url: 'https://voyago-bdae67c4.vercel.app',   tag: '旅行' },
+  logistics:   { brand: 'TrackPilot',url: 'https://trackpilot-798fad51.vercel.app',tag:'物流' },
+  community:   { brand: 'Hearth',   url: 'https://hearth-f605e82b.vercel.app',   tag: '社区' }
+};
+
+// ----- Render team -----
+function renderTeam() {
+  const root = document.getElementById('team');
+  root.innerHTML = AGENTS.map(a => `
+    <div class="agent idle" data-agent="${a.id}">
+      <div class="agent-status"></div>
+      <div class="agent-avatar">${a.avatar}</div>
+      <div class="agent-name">${a.tag} · ${a.name}</div>
+      <div class="agent-role">${a.role}</div>
+      <div class="agent-skill mono">${a.skill}</div>
+      <div class="agent-io">
+        <div class="io-row"><span class="io-label">IN</span><span class="io-value">${a.io_in}</span></div>
+        <div class="io-row"><span class="io-label">OUT</span><span class="io-value">${a.io_out}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ----- Render skills -----
+function renderSkills() {
+  const root = document.getElementById('skills');
+  root.innerHTML = SKILLS.map(s => `
+    <div class="skill">
+      <div class="skill-id mono">${s.id}</div>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-desc">${s.desc}</div>
+      <div class="skill-owned">
+        <span class="dot"></span>
+        owned by <span class="own">${s.owner}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ----- Console helpers -----
+const consoleEl = () => document.getElementById('console');
+const TS = () => {
+  const d = new Date();
+  return d.toTimeString().slice(0,8);
+};
+function logLine(tag, tagClass, msg, sub=false) {
+  const el = consoleEl();
+  const line = document.createElement('div');
+  line.className = 'console-line' + (sub ? ' sub-step' : '');
+  line.innerHTML = `<span class="ts">[${TS()}]</span><span class="tag ${tagClass}">${tag}</span><span class="msg">${msg}</span>`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+function logSys(msg) { logLine('SYS', 'tag-sys', msg); }
+
+// ----- Run demo -----
+let running = false;
+async function runDemo() {
+  if (running) return;
+  running = true;
+  document.getElementById('runBtn').disabled = true;
+  document.getElementById('result').classList.remove('show');
+  consoleEl().innerHTML = '';
+
+  const sc = document.getElementById('scenario').value;
+  const data = SCENARIOS[sc];
+
+  logSys(`> team leader demoforge-leader 接收客户需求: "${sc}" (${data.tag})`);
+  logSys(`> 调度策略: 串行 6 worker, 预计 30 分钟真实时长 (此处为秒级演示)`);
+  await sleep(400);
+
+  for (let i = 0; i < AGENTS.length; i++) {
+    const a = AGENTS[i];
+    const card = document.querySelector(`.agent[data-agent="${a.id}"]`);
+    // reset previous to done (or stay done)
+    document.querySelectorAll('.agent.working').forEach(el => el.classList.remove('working'));
+    card.classList.remove('idle');
+    card.classList.add('working');
+    logLine(a.tag, `tag-${a.id === 'backend-mock' ? 'bak' : a.id === 'qa-reviewer' ? 'qa' : a.id === 'frontend' ? 'fnt' : a.id === 'designer' ? 'des' : a.id === 'manager' ? 'mgr' : 'dvo'}`,
+            `${a.name} 启动 skill ${a.skill}`);
+    for (const step of a.steps) {
+      await sleep(380);
+      logLine('··', 'tag-sys', step, true);
+    }
+    await sleep(200);
+    logLine(a.tag, `tag-${a.id === 'backend-mock' ? 'bak' : a.id === 'qa-reviewer' ? 'qa' : a.id === 'frontend' ? 'fnt' : a.id === 'designer' ? 'des' : a.id === 'manager' ? 'mgr' : 'dvo'}`,
+            `${a.name} 完成 ✓  产出 → ${a.io_out}`);
+    card.classList.remove('working');
+    card.classList.add('done');
+  }
+  const elapsed = ((AGENTS.length * 0.6) + 0.4).toFixed(1);
+  logSys(`> 全部 6 worker 已交付. 总耗时 ${elapsed} 秒 (真实 30 分钟)`);
+  logSys(`> 客户收到 URL: ${data.url}`);
+
+  // Show result
+  document.getElementById('resultUrl').href = data.url;
+  document.getElementById('resultUrl').textContent = data.url + ' ↗';
+  document.getElementById('resultTime').textContent = elapsed + ' s';
+  document.getElementById('result').classList.add('show');
+
+  document.getElementById('runBtn').disabled = false;
+  running = false;
+}
+
+function resetAll() {
+  if (running) return;
+  consoleEl().innerHTML = '';
+  document.getElementById('result').classList.remove('show');
+  document.querySelectorAll('.agent').forEach(el => {
+    el.classList.remove('working', 'done');
+    el.classList.add('idle');
+  });
+  logSys('> team 已重置, 等待下一轮客户需求');
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ----- Boot -----
+renderTeam();
+renderSkills();
+logSys('> demoforge-leader 上线, 等待 Element Web 房间接收客户需求');
+logSys('> 当前可用 worker: 6, 全部 idle');
+
+// ----- Wire -----
+document.getElementById('runBtn').addEventListener('click', runDemo);
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+</script>
+</body>
+</html>
