@@ -1,0 +1,92 @@
+{
+  "team": {
+    "name": "demoforge",
+    "version": "0.2.0",
+    "description": "DemoForge AgentTeams demo: turn a client brief into a 30-minute high-fidelity prototype URL via 6 workers and 6 skills.",
+    "primary_runtime": "agentteams-real-llm",
+    "worker_runtime": "qwenpow(copow/QwenPaw)",
+    "creation_policy": {
+      "mode": "serial",
+      "order": ["designer", "backend_mock", "frontend", "qa_reviewer", "devops", "team"],
+      "rule": "Create the next business Worker only after the previous Worker is created and verified healthy. During Team creation, manager must create demoforge-leader as a dedicated TeamLeader Worker."
+    },
+    "team_leader": {
+      "id": "demoforge_leader",
+      "name": "demoforge-leader",
+      "creation": "created by manager during Team creation",
+      "rule": "Must be created as a new independent Worker and designated as TeamLeader. Do not designate any business Worker as leader."
+    },
+    "agent_spec_source": "inline messages in at/create_agents_messages.md",
+    "incident_task_source": "client briefs in at/run_demo_task_message.md (multiple scenarios in scenarios/)",
+    "task_submission_policy": {
+      "room": "Matrix room whose name starts with Team and matches demoforge",
+      "mention": "@<team_leader_name>",
+      "rule": "Enter the Team room, mention the team leader, paste one client brief into that mention message, and wait for the preview URL before submitting the next brief."
+    },
+    "tool_gateway": {
+      "transport": "http",
+      "base_url": "http://<TOOL_HOST_REACHABLE_BY_WORKER>:18089",
+      "call_pattern": "POST /tools/{scenario_id}/{tool_name}.{function_name}"
+    }
+  },
+  "agents": [
+    {
+      "id": "designer",
+      "name": "Designer Agent",
+      "inline_spec_section": "at/create_agents_messages.md#step-2-create-worker-designer",
+      "local_spec_file": "agents/designer/Agent.md",
+      "skills": ["skill-design-system-gen"],
+      "tools": ["mock_brief", "mock_reference"]
+    },
+    {
+      "id": "backend_mock",
+      "name": "Backend Mock Agent",
+      "inline_spec_section": "at/create_agents_messages.md#step-3-create-worker-backend-mock",
+      "local_spec_file": "agents/backend-mock/Agent.md",
+      "skills": ["skill-mock-api-builder"],
+      "tools": ["mock_brief", "mock_database"]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineer Agent",
+      "inline_spec_section": "at/create_agents_messages.md#step-4-create-worker-frontend",
+      "local_spec_file": "agents/frontend/Agent.md",
+      "skills": ["skill-component-implement"],
+      "tools": ["mock_brief", "mock_reference", "mock_database"]
+    },
+    {
+      "id": "qa_reviewer",
+      "name": "QA Reviewer Agent",
+      "inline_spec_section": "at/create_agents_messages.md#step-5-create-worker-qa-reviewer",
+      "local_spec_file": "agents/qa-reviewer/Agent.md",
+      "skills": ["skill-visual-diff-review"],
+      "tools": ["mock_probe", "mock_reference", "mock_screenshot"]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps Agent",
+      "inline_spec_section": "at/create_agents_messages.md#step-6-create-worker-devops",
+      "local_spec_file": "agents/devops/Agent.md",
+      "skills": ["skill-deploy-preview"],
+      "tools": ["mock_repo", "mock_ci", "mock_hosting"]
+    }
+  ],
+  "workflow": [
+    {"step": 1, "agent": "demoforge_leader", "task": "team_leader_receives_brief_and_dispatches_workers"},
+    {"step": 2, "agent": "designer", "task": "generate_design_tokens_and_component_manifest"},
+    {"step": 3, "agent": "backend_mock", "task": "generate_mock_api_routes_and_fake_data"},
+    {"step": 4, "agent": "frontend", "task": "generate_react_pages_and_components"},
+    {"step": 5, "agent": "qa_reviewer", "task": "visual_diff_and_interaction_verification"},
+    {"step": 6, "agent": "devops", "task": "deploy_to_vercel_and_emit_url_qr"},
+    {"step": 7, "agent": "demoforge_leader", "task": "compose_final_delivery_package"}
+  ],
+  "manager_role": {
+    "id": "manager",
+    "name": "Manager Agent",
+    "note": "Manager is a separate upstream role that runs the requirement-interview skill and produces the PRD before the Team is engaged. Manager is not part of the Team workflow above; it feeds the PRD into the Team via the client brief in the Matrix Team room."
+  },
+  "risk_policy": {
+    "auto_execute": ["L0", "L1"],
+    "approval_only": ["L2", "L3"]
+  }
+}

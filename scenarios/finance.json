@@ -1,0 +1,44 @@
+{
+  "id": "finance",
+  "scenario_id": "finance",
+  "client_id": "WealthNest-2026",
+  "title": "WealthNest personal finance app dark mode demo",
+  "customer": {
+    "name": "WealthNest 个人理财",
+    "owner": "Mr. Sun",
+    "environment": "金融科技展会"
+  },
+  "brief": {
+    "raw_text": "金融科技客户，要做个人理财 App demo。客户是持牌基金销售机构。目标用户是 30-50 岁中高净值用户。需要首页（资产总览）、产品列表、产品详情、交易记录、个人设置 5 个页面。深色模式为主，金色 / 翠绿强调涨跌。数字要醒目，毛玻璃卡片。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "金融科技展会",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "glassmorphism",
+    "color_mood": "orange",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Portfolio", "fields": ["id", "name", "totalValue", "todayPnl", "totalPnl"]},
+    {"name": "Product", "fields": ["id", "name", "type", "annualYield", "risk", "minAmount"]},
+    {"name": "Transaction", "fields": ["id", "userId", "productId", "type", "amount", "time"]},
+    {"name": "User", "fields": ["id", "name", "phone", "riskLevel", "vipTier"]}
+  ],
+  "page_hints": [
+    {"name": "首页", "path": "/home", "key_components": ["Card", "Chart", "Progress"]},
+    {"name": "产品列表", "path": "/products", "key_components": ["List", "Filter", "Tabs"]},
+    {"name": "产品详情", "path": "/products/:id", "key_components": ["Chart", "DataTable", "Form"]},
+    {"name": "交易记录", "path": "/transactions", "key_components": ["DataTable", "Filter", "Badge"]},
+    {"name": "个人设置", "path": "/settings", "key_components": ["Form", "Switch", "Card"]}
+  ],
+  "expected_delivery": {
+    "brand": "WealthNest",
+    "vercel_slug": "wealthnest",
+    "preview_url_pattern": "https://wealthnest-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.wealthnest.example.com"
+  }
+}

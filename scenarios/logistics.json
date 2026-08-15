@@ -1,0 +1,44 @@
+{
+  "id": "logistics",
+  "scenario_id": "logistics",
+  "client_id": "TrackPilot-2026",
+  "title": "TrackPilot logistics tracking dashboard real-time demo",
+  "customer": {
+    "name": "TrackPilot 智慧物流",
+    "owner": "Director Wu",
+    "environment": "物流行业展会"
+  },
+  "brief": {
+    "raw_text": "智慧物流客户，要做调度中心 dashboard demo。客户是 TOP 5 第三方物流公司。目标用户是调度员 + 运营经理。需要登录、实时车辆地图、订单追踪、运单管理、异常告警 5 个页面。深色模式（长时间盯屏），实时数据，高密度图表。主色靛蓝 + 翠绿状态色。地图组件是核心。",
+    "context": {
+      "industry": "B 端 SaaS",
+      "scenario": "物流行业展会",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "glassmorphism",
+    "color_mood": "blue",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Vehicle", "fields": ["id", "plate", "driver", "lat", "lng", "status", "battery"]},
+    {"name": "Order", "fields": ["id", "vehicleId", "from", "to", "status", "eta", "customer"]},
+    {"name": "Waybill", "fields": ["id", "orderId", "weight", "volume", "pickupAt", "deliveredAt"]},
+    {"name": "Alert", "fields": ["id", "type", "vehicleId", "severity", "message", "time"]}
+  ],
+  "page_hints": [
+    {"name": "登录", "path": "/login", "key_components": ["Input", "Button"]},
+    {"name": "实时地图", "path": "/map", "key_components": ["Map", "Card", "Badge"]},
+    {"name": "订单追踪", "path": "/orders", "key_components": ["DataTable", "Filter", "Tabs"]},
+    {"name": "运单管理", "path": "/waybills", "key_components": ["DataTable", "Chart", "Form"]},
+    {"name": "异常告警", "path": "/alerts", "key_components": ["List", "Badge", "Modal"]}
+  ],
+  "expected_delivery": {
+    "brand": "TrackPilot",
+    "vercel_slug": "trackpilot",
+    "preview_url_pattern": "https://trackpilot-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.trackpilot.example.com"
+  }
+}

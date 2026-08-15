@@ -1,0 +1,44 @@
+{
+  "id": "community",
+  "scenario_id": "community",
+  "client_id": "Hearth-2026",
+  "title": "Hearth interest-based social community demo",
+  "customer": {
+    "name": "Hearth 兴趣社区",
+    "owner": "PM Lin",
+    "environment": "产品发布预热"
+  },
+  "brief": {
+    "raw_text": "兴趣社区客户，要做冷启动 demo。客户是面向 Z 世代的兴趣社区 App。目标用户是 16-28 岁学生 + 刚工作年轻人。需要首页（信息流）、话题广场、话题详情（瀑布流）、发布、个人主页 5 个页面。温暖、亲密、卡片化、双列瀑布流。暖色（蜜桃 + 抹茶 + 燕麦白）。圆角 16px+。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "产品发布预热",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "neomorphism",
+    "color_mood": "orange",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Post", "fields": ["id", "authorId", "content", "images", "topicId", "likes", "createdAt"]},
+    {"name": "Topic", "fields": ["id", "name", "description", "postCount", "followerCount", "cover"]},
+    {"name": "Comment", "fields": ["id", "postId", "authorId", "content", "createdAt", "parentId"]},
+    {"name": "User", "fields": ["id", "name", "avatar", "bio", "followerCount", "joinedAt"]}
+  ],
+  "page_hints": [
+    {"name": "首页信息流", "path": "/home", "key_components": ["Card", "Avatar", "Tabs"]},
+    {"name": "话题广场", "path": "/topics", "key_components": ["Card", "Filter", "Search"]},
+    {"name": "话题详情", "path": "/topics/:id", "key_components": ["Card", "List", "Avatar"]},
+    {"name": "发布", "path": "/post", "key_components": ["Form", "Input", "Button"]},
+    {"name": "个人主页", "path": "/me", "key_components": ["Avatar", "Tabs", "Card"]}
+  ],
+  "expected_delivery": {
+    "brand": "Hearth",
+    "vercel_slug": "hearth",
+    "preview_url_pattern": "https://hearth-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.hearth.example.com"
+  }
+}

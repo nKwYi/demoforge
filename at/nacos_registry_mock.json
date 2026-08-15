@@ -1,0 +1,74 @@
+{
+  "registry_name": "nacos-ai-registry-mock",
+  "labels": {
+    "dev": "latest candidate for demo iteration",
+    "stable": "version loaded by the AT runner",
+    "rollback": "last known good resource binding"
+  },
+  "prompts": [
+    {
+      "name": "demoforge.designer.system",
+      "version": "0.1.0",
+      "label": "stable",
+      "owner": "demo-team",
+      "description": "System prompt contract for PRD -> design tokens + component manifest + page mockups."
+    },
+    {
+      "name": "demoforge.backend.system",
+      "version": "0.1.0",
+      "label": "stable",
+      "owner": "demo-team",
+      "description": "System prompt contract for mock API route + fake data generation."
+    },
+    {
+      "name": "demoforge.frontend.system",
+      "version": "0.1.0",
+      "label": "stable",
+      "owner": "demo-team",
+      "description": "System prompt contract for design tokens + manifest + mockApi -> React/TSX pages."
+    },
+    {
+      "name": "demoforge.qa.system",
+      "version": "0.1.0",
+      "label": "stable",
+      "owner": "demo-team",
+      "description": "System prompt contract for visual diff + interaction verification."
+    },
+    {
+      "name": "demoforge.devops.system",
+      "version": "0.1.0",
+      "label": "stable",
+      "owner": "demo-team",
+      "description": "System prompt contract for one-click deploy + URL/QR delivery."
+    }
+  ],
+  "skills": [
+    {"name": "skill-requirement-interview", "version": "1.0.0", "label": "stable", "state": "FORMAL"},
+    {"name": "skill-design-system-gen", "version": "1.0.0", "label": "stable", "state": "FORMAL"},
+    {"name": "skill-component-implement", "version": "1.0.0", "label": "stable", "state": "FORMAL"},
+    {"name": "skill-mock-api-builder", "version": "1.0.0", "label": "stable", "state": "FORMAL"},
+    {"name": "skill-visual-diff-review", "version": "1.0.0", "label": "stable", "state": "FORMAL"},
+    {"name": "skill-deploy-preview", "version": "1.0.0", "label": "stable", "state": "FORMAL"}
+  ],
+  "agent_specs": [
+    {"name": "manager", "version": "1.0.0", "label": "stable", "file": "agents/manager/Agent.md"},
+    {"name": "designer", "version": "1.0.0", "label": "stable", "file": "agents/designer/Agent.md"},
+    {"name": "backend-mock", "version": "1.0.0", "label": "stable", "file": "agents/backend-mock/Agent.md"},
+    {"name": "frontend", "version": "1.0.0", "label": "stable", "file": "agents/frontend/Agent.md"},
+    {"name": "qa-reviewer", "version": "1.0.0", "label": "stable", "file": "agents/qa-reviewer/Agent.md"},
+    {"name": "devops", "version": "1.0.0", "label": "stable", "file": "agents/devops/Agent.md"}
+  ],
+  "agent_teams": [
+    {
+      "name": "demoforge",
+      "version": "0.2.0",
+      "label": "stable",
+      "file": "at/team_spec.json",
+      "release_policy": "Only FORMAL skills may be loaded by stable team specs."
+    }
+  ],
+  "audit_policy": {
+    "required_records": ["upload", "review", "publish", "agent_invocation"],
+    "risk_gate": "L0/L1 can execute in demo; L2/L3 must produce approval plan only."
+  }
+}

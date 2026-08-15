@@ -1,0 +1,44 @@
+{
+  "id": "rental",
+  "scenario_id": "rental",
+  "client_id": "HomeBase-2026",
+  "title": "HomeBase long-term apartment SaaS admin demo",
+  "customer": {
+    "name": "HomeBase 长租公寓",
+    "owner": "Manager Yang",
+    "environment": "B 端销售演示"
+  },
+  "brief": {
+    "raw_text": "长租公寓客户，要做运营后台 demo。客户是 TOP 10 集中式长租公寓运营商。目标用户是公寓运营经理 + 房管员。需要登录、房源管理、租约管理、账单管理、运营报表 5 个页面。B 端风格，密度高，新拟态。主色靛蓝 + 暖灰。shadcn 组件库优先。表格、图表、表单密集。",
+    "context": {
+      "industry": "B 端 SaaS",
+      "scenario": "B 端销售演示",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "neomorphism",
+    "color_mood": "blue",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Property", "fields": ["id", "name", "address", "rooms", "rent", "status"]},
+    {"name": "Lease", "fields": ["id", "propertyId", "tenantId", "startDate", "endDate", "monthlyRent"]},
+    {"name": "Bill", "fields": ["id", "leaseId", "type", "amount", "dueDate", "status"]},
+    {"name": "Tenant", "fields": ["id", "name", "phone", "idCard", "company"]}
+  ],
+  "page_hints": [
+    {"name": "登录", "path": "/login", "key_components": ["Input", "Button"]},
+    {"name": "房源管理", "path": "/properties", "key_components": ["DataTable", "Filter", "Form"]},
+    {"name": "租约管理", "path": "/leases", "key_components": ["DataTable", "Calendar", "Modal"]},
+    {"name": "账单管理", "path": "/bills", "key_components": ["DataTable", "Chart", "Badge"]},
+    {"name": "运营报表", "path": "/reports", "key_components": ["Chart", "DataTable", "Card"]}
+  ],
+  "expected_delivery": {
+    "brand": "HomeBase",
+    "vercel_slug": "homebase",
+    "preview_url_pattern": "https://homebase-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.homebase.example.com"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "boba",
+  "scenario_id": "boba",
+  "client_id": "BoBaGo-2026",
+  "title": "BoBaGo chain milk tea member system demo",
+  "customer": {
+    "name": "BoBaGo 连锁奶茶店",
+    "owner": "Wang",
+    "environment": "现场销售演示"
+  },
+  "brief": {
+    "raw_text": "我们要给一家连锁奶茶店做会员系统 demo。客户群体是 18-30 岁的年轻人。需要登录、菜单浏览、下单、会员积分、门店查询 5 个页面。风格要年轻活泼，主色薄荷绿到桃粉的渐变。视觉上要让人想喝奶茶。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "现场销售演示",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "minimalist",
+    "color_mood": "green",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "User", "fields": ["id", "name", "phone", "points"]},
+    {"name": "Order", "fields": ["id", "userId", "productId", "amount", "createdAt"]},
+    {"name": "Product", "fields": ["id", "name", "price", "image", "category"]},
+    {"name": "Store", "fields": ["id", "name", "address", "lat", "lng"]}
+  ],
+  "page_hints": [
+    {"name": "登录", "path": "/login", "key_components": ["Input", "Button"]},
+    {"name": "菜单", "path": "/menu", "key_components": ["Card", "List"]},
+    {"name": "下单", "path": "/order", "key_components": ["Form", "Button"]},
+    {"name": "积分", "path": "/points", "key_components": ["DataTable", "Card"]},
+    {"name": "门店", "path": "/stores", "key_components": ["Map", "List"]}
+  ],
+  "expected_delivery": {
+    "brand": "BoBaGo",
+    "vercel_slug": "bobago",
+    "preview_url_pattern": "https://bobago-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.bobago.example.com"
+  }
+}

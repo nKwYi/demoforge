@@ -1,0 +1,44 @@
+{
+  "id": "travel",
+  "scenario_id": "travel",
+  "client_id": "Voyago-2026",
+  "title": "Voyago travel planning magazine-style demo",
+  "customer": {
+    "name": "Voyago 旅行规划",
+    "owner": "Ms. Zhou",
+    "environment": "线下品牌活动"
+  },
+  "brief": {
+    "raw_text": "旅行规划客户，要做目的地发现 App demo。客户是精品定制旅游公司。目标用户是 25-45 岁中产、文艺女性为主。需要首页（编辑精选）、目的地列表、目的地详情（图文长文 + 行程）、行程规划、个人收藏 5 个页面。杂志风格，大图沉浸，衬线字体标题，暖色调（米白 + 砖红 + 森林绿）。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "线下品牌活动",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "flat",
+    "color_mood": "orange",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Destination", "fields": ["id", "name", "country", "cover", "tags", "rating"]},
+    {"name": "Itinerary", "fields": ["id", "destinationId", "title", "days", "budget", "userId"]},
+    {"name": "Collection", "fields": ["id", "userId", "name", "itemCount", "updatedAt"]},
+    {"name": "User", "fields": ["id", "name", "avatar", "preferences", "tripsCount"]}
+  ],
+  "page_hints": [
+    {"name": "首页", "path": "/home", "key_components": ["Card", "Tabs", "List"]},
+    {"name": "目的地列表", "path": "/destinations", "key_components": ["Card", "Filter", "Map"]},
+    {"name": "目的地详情", "path": "/destinations/:id", "key_components": ["Tabs", "List", "Calendar"]},
+    {"name": "行程规划", "path": "/itinerary", "key_components": ["Form", "Calendar", "Card"]},
+    {"name": "个人收藏", "path": "/collections", "key_components": ["Card", "Tabs", "Modal"]}
+  ],
+  "expected_delivery": {
+    "brand": "Voyago",
+    "vercel_slug": "voyago",
+    "preview_url_pattern": "https://voyago-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.voyago.example.com"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "saas",
+  "scenario_id": "saas",
+  "client_id": "GlobalGo-2026",
+  "title": "GlobalGo cross-border e-commerce merchant SaaS dashboard demo",
+  "customer": {
+    "name": "GlobalGo 跨境电商",
+    "owner": "Zhao",
+    "environment": "客户成功演示"
+  },
+  "brief": {
+    "raw_text": "跨境电商客户，要做商家后台 demo。客户是 GMV 千万级的电商公司运营人员。需要登录、订单管理、商品管理、数据报表（多图表）、设置 5 个页面。B 端风格，密度高，新拟态。主色蓝紫渐变。shadcn 组件库优先。mock 数据即可，下周给客户演示。",
+    "context": {
+      "industry": "B 端 SaaS",
+      "scenario": "客户成功演示",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "neomorphism",
+    "color_mood": "purple",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Merchant", "fields": ["id", "name", "tier", "gmv"]},
+    {"name": "Order", "fields": ["id", "merchantId", "amount", "status", "createdAt"]},
+    {"name": "Product", "fields": ["id", "merchantId", "sku", "stock", "price"]},
+    {"name": "Analytics", "fields": ["id", "merchantId", "date", "visits", "conversion"]}
+  ],
+  "page_hints": [
+    {"name": "登录", "path": "/login", "key_components": ["Input", "Button"]},
+    {"name": "订单管理", "path": "/orders", "key_components": ["DataTable", "Filter"]},
+    {"name": "商品管理", "path": "/products", "key_components": ["DataTable", "Form"]},
+    {"name": "数据报表", "path": "/analytics", "key_components": ["Chart", "DataTable"]},
+    {"name": "设置", "path": "/settings", "key_components": ["Form", "Switch"]}
+  ],
+  "expected_delivery": {
+    "brand": "GlobalGo",
+    "vercel_slug": "globalgo",
+    "preview_url_pattern": "https://globalgo-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.globalgo.example.com"
+  }
+}

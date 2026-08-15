@@ -1,0 +1,44 @@
+{
+  "id": "health",
+  "scenario_id": "health",
+  "client_id": "MediCare-2026",
+  "title": "MediCare telemedicine consultation app demo",
+  "customer": {
+    "name": "MediCare 互联网医院",
+    "owner": "Dr. Liu",
+    "environment": "医院合作伙伴评审"
+  },
+  "brief": {
+    "raw_text": "互联网医院客户，要做患者端 demo。客户是三甲医院互联网医院项目。目标用户是 25-60 岁常见病患者。需要首页、医生目录、问诊室（视频）、电子处方、个人健康档案 5 个页面。视觉要传递专业、可信、温暖。蓝色 + 白色为主，绿色点缀关键操作。shadcn 优先。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "医院合作伙伴评审",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "minimalist",
+    "color_mood": "blue",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Doctor", "fields": ["id", "name", "avatar", "department", "title", "rating"]},
+    {"name": "Appointment", "fields": ["id", "userId", "doctorId", "time", "status", "type"]},
+    {"name": "Prescription", "fields": ["id", "appointmentId", "drugs", "notes", "issuedAt"]},
+    {"name": "Record", "fields": ["id", "userId", "type", "value", "date", "unit"]}
+  ],
+  "page_hints": [
+    {"name": "首页", "path": "/home", "key_components": ["Card", "List", "Avatar"]},
+    {"name": "医生目录", "path": "/doctors", "key_components": ["Card", "Filter", "Tabs"]},
+    {"name": "问诊室", "path": "/consult/:id", "key_components": ["Video", "Chat", "Form"]},
+    {"name": "电子处方", "path": "/prescriptions", "key_components": ["List", "DataTable", "Modal"]},
+    {"name": "健康档案", "path": "/records", "key_components": ["Chart", "Card", "Tabs"]}
+  ],
+  "expected_delivery": {
+    "brand": "MediCare",
+    "vercel_slug": "medicare",
+    "preview_url_pattern": "https://medicare-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.medicare.example.com"
+  }
+}

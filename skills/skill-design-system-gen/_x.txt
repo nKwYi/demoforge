@@ -1,0 +1,16 @@
+﻿python : Traceback (most recent call last):
+所在位置 行:1 字符: 307
++ ... e ; "---" ; python -c "import sys; sys.path.insert(0, '..'); from ski ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+  File "..\skill_design_system_gen.py", line 46, in <module>
+    _pkg = _bootstrap()
+  File "..\skill_design_system_gen.py", line 40, in _bootstrap
+    spec.loader.exec_module(mod)
+  File "D:\Google download\claude code\agent infra\demoforge\skills\skill-design-system-gen\tokens.py", line 87, in <mo
+dule>
+    StyleTemplate = dict[str, Any]
+TypeError: 'type' object is not subscriptable

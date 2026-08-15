@@ -1,0 +1,44 @@
+{
+  "id": "edu",
+  "scenario_id": "edu",
+  "client_id": "LearnFlow-2026",
+  "title": "LearnFlow online education platform demo",
+  "customer": {
+    "name": "LearnFlow 在线教育",
+    "owner": "Chen",
+    "environment": "客户拜访"
+  },
+  "brief": {
+    "raw_text": "在线教育客户，要做学员端 demo。客户是 K12 + 职业教育的混合平台。目标用户是 6 岁到 35 岁的全年龄段学员。需要首页、课程目录、课程详情（视频 + 大纲）、个人学习中心、社区论坛 5 个页面。风格要友好但专业，主色薰衣草紫 + 暖橙辅色，圆角 + 微阴影。视频卡片要醒目。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "客户拜访",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "neomorphism",
+    "color_mood": "purple",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "Course", "fields": ["id", "title", "cover", "category", "instructor", "rating"]},
+    {"name": "Lesson", "fields": ["id", "courseId", "title", "duration", "videoUrl", "order"]},
+    {"name": "User", "fields": ["id", "name", "avatar", "joinedAt", "level"]},
+    {"name": "Progress", "fields": ["id", "userId", "courseId", "percent", "lastLessonId"]}
+  ],
+  "page_hints": [
+    {"name": "首页", "path": "/home", "key_components": ["Card", "Tabs", "Progress"]},
+    {"name": "课程目录", "path": "/courses", "key_components": ["Card", "Filter", "Pagination"]},
+    {"name": "课程详情", "path": "/courses/:id", "key_components": ["Video", "Tabs", "List"]},
+    {"name": "学习中心", "path": "/learn", "key_components": ["Chart", "DataTable", "Progress"]},
+    {"name": "社区", "path": "/community", "key_components": ["Card", "List", "Avatar"]}
+  ],
+  "expected_delivery": {
+    "brand": "LearnFlow",
+    "vercel_slug": "learnflow",
+    "preview_url_pattern": "https://learnflow-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.learnflow.example.com"
+  }
+}

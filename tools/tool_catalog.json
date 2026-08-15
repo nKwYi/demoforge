@@ -1,0 +1,55 @@
+{
+  "transport": "http-mock-tool-gateway",
+  "base_url": "http://<TOOL_HOST_REACHABLE_BY_WORKER>:18089",
+  "call_pattern": "POST /tools/{scenario_id}/{tool_name}.{function_name}",
+  "tools": [
+    {
+      "name": "mock_brief",
+      "kind": "http-mock-adapter",
+      "functions": ["get_scenario", "list_preferences"],
+      "future_mcp_mapping": "scenario.brief_lookup"
+    },
+    {
+      "name": "mock_reference",
+      "kind": "http-mock-adapter",
+      "functions": ["list_styles", "list_components"],
+      "future_mcp_mapping": "design.reference_lookup"
+    },
+    {
+      "name": "mock_database",
+      "kind": "http-mock-adapter",
+      "functions": ["list_models"],
+      "future_mcp_mapping": "schema.data_models"
+    },
+    {
+      "name": "mock_probe",
+      "kind": "http-mock-adapter",
+      "functions": ["check_endpoint"],
+      "future_mcp_mapping": "synthetic_probe.check"
+    },
+    {
+      "name": "mock_screenshot",
+      "kind": "http-mock-adapter",
+      "functions": ["capture"],
+      "future_mcp_mapping": "screenshot.capture"
+    },
+    {
+      "name": "mock_repo",
+      "kind": "http-mock-adapter",
+      "functions": ["commit"],
+      "future_mcp_mapping": "git.commit"
+    },
+    {
+      "name": "mock_ci",
+      "kind": "http-mock-adapter",
+      "functions": ["run"],
+      "future_mcp_mapping": "ci.run_pipeline"
+    },
+    {
+      "name": "mock_hosting",
+      "kind": "http-mock-adapter",
+      "functions": ["deploy", "list_deployments"],
+      "future_mcp_mapping": "vercel.deploy_preview"
+    }
+  ]
+}

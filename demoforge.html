@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemoForge · 全量技术细节遍历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfbfd;--bg-card:#ffffff;--bg-section:#f5f5f7;--bg-code:#f5f5f7;
+  --text:#1d1d1f;--text-secondary:#6e6e73;--text-tertiary:#86868b;
+  --border:#e5e5e7;--border-strong:#d2d2d7;
+  --accent:#0071e3;--accent-hover:#0077ed;--accent-soft:#e8f1fd;
+  --warn:#ff9500;--warn-soft:#fff5e6;
+  --danger:#ff3b30;--danger-soft:#ffeceb;
+  --success:#34c759;--success-soft:#e8f8eb;
+  --purple:#af52de;--purple-soft:#f5e6ff;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.04),0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.06),0 0 0 0.5px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.08),0 0 0 0.5px rgba(0,0,0,0.04);
+  --radius-sm:8px;--radius-md:12px;--radius-lg:18px;--radius-xl:24px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'SF Pro Display','SF Pro Text','Inter',-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',sans-serif;font-feature-settings:'ss01','cv11';background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-size:15px}
+code,pre,.mono{font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace}
+::selection{background:var(--accent);color:#fff}
+.topnav{position:sticky;top:0;z-index:100;background:rgba(251,251,253,0.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s var(--ease)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.brand-mark{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#1d1d1f,#3a3a3c);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+.nav-meta{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--text-secondary)}
+.nav-progress{width:140px;height:4px;background:var(--bg-section);border-radius:2px;overflow:hidden}
+.nav-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));width:0%;transition:width 0.3s var(--ease)}
+.hero{text-align:center;padding:80px 32px 60px;background:radial-gradient(ellipse at top,rgba(0,113,227,0.05),transparent 60%)}
+.hero-tag{display:inline-block;padding:6px 14px;border-radius:100px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600;letter-spacing:0.3px;margin-bottom:24px}
+.hero h1{font-size:64px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:16px;background:linear-gradient(180deg,#1d1d1f 0%,#3a3a3c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-size:22px;color:var(--text-secondary);font-weight:500;max-width:720px;margin:0 auto 32px;letter-spacing:-0.01em}
+.hero .formula{display:inline-block;padding:14px 24px;background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);font-size:15px;color:var(--text);border:1px solid var(--border)}
+.hero .formula b{color:var(--accent);font-weight:600}
+.hero-meta{margin-top:40px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.hero-meta div{text-align:left}
+.hero-meta .k{font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.hero-meta .v{font-size:18px;font-weight:600;color:var(--text)}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:48px;max-width:1400px;margin:0 auto;padding:0 32px 80px}
+@media(max-width:1024px){.layout{grid-template-columns:1fr;gap:24px}.toc{position:static!important}}
+.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;padding-right:8px}
+.toc::-webkit-scrollbar{width:4px}
+.toc::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:2px}
+.toc-title{font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:600;padding-left:12px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc-list a{display:block;padding:8px 12px;border-radius:var(--radius-sm);color:var(--text-secondary);text-decoration:none;font-size:13px;border-left:2px solid transparent;transition:all 0.2s var(--ease)}
+.toc-list a:hover{background:var(--bg-section);color:var(--text)}
+.toc-list a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.content{min-width:0}
+.section{margin-bottom:80px;scroll-margin-top:80px}
+.section-header{margin-bottom:32px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.section-num{display:inline-block;padding:4px 10px;background:var(--accent-soft);color:var(--accent);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:0.5px;margin-bottom:12px}
+.section h2{font-size:38px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin-bottom:8px}
+.section-sub{font-size:16px;color:var(--text-secondary);max-width:780px}
+.section.accent-blue .section-num{background:var(--accent-soft);color:var(--accent)}
+.section.accent-purple .section-num{background:var(--purple-soft);color:var(--purple)}
+.section.accent-warn .section-num{background:var(--warn-soft);color:var(--warn)}
+.section.accent-success .section-num{background:var(--success-soft);color:var(--success)}
+.node{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 28px;margin-bottom:14px;transition:all 0.25s var(--ease);position:relative}
+.node:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.node.active-doubt{border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft),var(--shadow-md)}
+.node.marked-doubt{border-color:var(--danger);background:linear-gradient(180deg,var(--danger-soft) 0%,var(--bg-card) 30%)}
+.node-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.node-title-wrap{flex:1;min-width:0}
+.node-tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;letter-spacing:0.3px;background:var(--bg-section);color:var(--text-tertiary);margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.node h3{font-size:19px;font-weight:600;letter-spacing:-0.01em;line-height:1.3;color:var(--text)}
+.node-body{font-size:14.5px;color:var(--text);line-height:1.7}
+.node-body p{margin-bottom:10px}
+.node-body p:last-child{margin-bottom:0}
+.node-body strong{color:var(--text);font-weight:600}
+.node-body code{background:var(--bg-code);padding:2px 6px;border-radius:4px;font-size:12.5px;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.node-body ul,.node-body ol{margin:8px 0 8px 22px}
+.node-body li{margin-bottom:4px}
+.node-body table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.node-body th,.node-body td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border)}
+.node-body th{background:var(--bg-section);font-weight:600;color:var(--text)}
+.node-body tr:last-child td{border-bottom:0}
+.btn-doubt{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:100px;background:var(--bg-section);color:var(--text-secondary);border:1px solid transparent;font-size:12.5px;font-weight:500;cursor:pointer;transition:all 0.2s var(--ease);font-family:inherit;white-space:nowrap;flex-shrink:0}
+.btn-doubt:hover{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.btn-doubt.active{background:var(--warn);color:#fff;border-color:var(--warn)}
+.btn-doubt.marked{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.btn-doubt .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0.6}
+.node-doubt{margin-top:16px;padding:14px;background:var(--warn-soft);border-radius:var(--radius-md);border:1px solid var(--warn);display:none}
+.active-doubt .node-doubt{display:block;animation:slideDown 0.3s var(--ease)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.node-doubt label{display:block;font-size:12px;font-weight:600;color:var(--warn);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.node-doubt textarea{width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;font-family:inherit;font-size:13.5px;line-height:1.5;color:var(--text);resize:vertical;transition:border 0.2s var(--ease)}
+.node-doubt textarea:focus{outline:none;border-color:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.node-doubt-actions{margin-top:10px;display:flex;gap:8px;justify-content:flex-end}
+.btn-save,.btn-cancel{padding:7px 14px;border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:all 0.2s var(--ease)}
+.btn-save{background:var(--warn);color:#fff}
+.btn-save:hover{background:#e8860f}
+.btn-cancel{background:transparent;color:var(--text-secondary);border-color:var(--border)}
+.btn-cancel:hover{background:var(--bg-section)}
+.saved-doubt{margin-top:14px;padding:14px;background:var(--danger-soft);border-radius:var(--radius-md);border-left:3px solid var(--danger);display:none}
+.marked-doubt .saved-doubt{display:block}
+.saved-doubt .saved-label{font-size:11px;font-weight:700;color:var(--danger);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.saved-doubt .saved-text{font-size:14px;color:var(--text);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.saved-doubt .saved-actions{margin-top:10px;display:flex;gap:12px}
+.saved-doubt .saved-actions button{background:transparent;border:0;padding:0;font-size:12px;color:var(--danger);text-decoration:underline;cursor:pointer;font-family:inherit}
+.saved-doubt .saved-actions button:hover{color:#cc2a20}
+.export-fab{position:fixed;bottom:32px;right:32px;z-index:90;background:var(--text);color:#fff;border:0;border-radius:100px;padding:14px 22px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;transition:all 0.25s var(--ease)}
+.export-fab:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,0.15)}
+.export-fab .badge{background:var(--danger);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;min-width:20px;text-align:center}
+.export-fab .badge.empty{background:var(--text-tertiary)}
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:32px}
+.modal-overlay.show{display:flex;animation:fadeIn 0.2s var(--ease)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--bg-card);border-radius:var(--radius-xl);width:100%;max-width:720px;max-height:80vh;display:flex;flex-direction:column;box-shadow:0 24px 64px rgba(0,0,0,0.2);animation:scaleIn 0.3s var(--ease)}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-size:17px;font-weight:600}
+.modal-close{background:var(--bg-section);border:0;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--text-secondary);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:20px 24px;overflow-y:auto;flex:1}
+.modal-stats{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.stat-pill{padding:6px 14px;background:var(--accent-soft);color:var(--accent);border-radius:100px;font-size:13px;font-weight:600}
+.export-preview{background:var(--bg-code);border-radius:var(--radius-md);padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:400px;overflow-y:auto;color:var(--text);border:1px solid var(--border)}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
+.btn-primary,.btn-secondary{padding:10px 18px;border-radius:100px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;border:1px solid transparent;transition:all 0.2s var(--ease)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--bg-section)}
+.empty-state{text-align:center;padding:48px 24px;color:var(--text-secondary)}
+.empty-state h4{font-size:17px;font-weight:600;color:var(--text);margin-bottom:6px}
+.empty-state p{font-size:14px}
+@media(max-width:768px){.hero{padding:48px 20px 36px}.hero h1{font-size:42px}.hero .sub{font-size:17px}.hero-meta{gap:20px}.layout{padding:0 20px 60px}.section h2{font-size:28px}.node{padding:18px 20px}.node-header{flex-direction:column;align-items:flex-start}.btn-doubt{align-self:flex-start}.export-fab{bottom:20px;right:20px;padding:12px 18px;font-size:13px}}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s var(--ease),transform 0.6s var(--ease)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">
+    <div class="brand-mark">DF</div>
+    <span>DemoForge · 技术细节全量遍历</span>
+  </div>
+  <div class="nav-meta">
+    <span id="read-progress">阅读进度 0%</span>
+    <div class="nav-progress"><div class="nav-progress-bar" id="nav-progress-bar"></div></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag">GOAI · Agent Infra 赛道 · 独立参赛方案</div>
+  <h1>DemoForge</h1>
+  <p class="sub">把 FDE 工程师「现场出 demo」的能力，封装为一个 Agent 团队。</p>
+  <div class="formula">
+    客户口述需求 → <b>30 分钟</b> → 拿到可访问的高保真原型 URL
+  </div>
+  <div class="hero-meta">
+    <div><div class="k">AGENTS</div><div class="v">6 个</div></div>
+    <div><div class="k">SKILLS</div><div class="v">6 个</div></div>
+    <div><div class="k">SCENARIOS</div><div class="v">3 类</div></div>
+    <div><div class="k">SLA</div><div class="v">30 分钟</div></div>
+    <div><div class="k">DEADLINE</div><div class="v">8/16</div></div>
+  </div>
+</section>
+
+<div class="layout">
+<aside class="toc">
+  <div class="toc-title">目录</div>
+  <ul class="toc-list" id="toc-list">
+    <li><a href="#sec-1">1 · 核心定位</a></li>
+    <li><a href="#sec-2">2 · 30 分钟时序图</a></li>
+    <li><a href="#sec-3">3 · 6 Agent 设计</a></li>
+    <li><a href="#sec-4">4 · 6 Skill 详解</a></li>
+    <li><a href="#sec-5">5 · HiClaw 映射</a></li>
+    <li><a href="#sec-6">6 · 技术栈</a></li>
+    <li><a href="#sec-7">7 · 多场景演示</a></li>
+    <li><a href="#sec-8">8 · 评分矩阵对照</a></li>
+    <li><a href="#sec-9">9 · 5 天交付</a></li>
+    <li><a href="#sec-10">10 · 风险登记册</a></li>
+    <li><a href="#sec-11">11 · Q&A 弹药库</a></li>
+    <li><a href="#sec-12">12 · 立刻开干</a></li>
+  </ul>
+</aside>
+
+<main class="content" id="content-root"></main>
+</div>
+
+<button class="export-fab" id="export-fab">
+  <span>导出疑问清单</span>
+  <span class="badge empty" id="export-badge">0</span>
+</button>
+
+<div class="modal-overlay" id="export-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>疑问清单预览</h3>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats" id="modal-stats"></div>
+      <pre class="export-preview" id="export-preview"></pre>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="modal-copy">复制到剪贴板</button>
+      <button class="btn-secondary" id="modal-clear">清空全部</button>
+      <button class="btn-primary" id="modal-download">下载 .md 文件</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS_KEY = 'demoforge-questions-v1';
+
+const CONTENT = [
+  {
+    id:'sec-1', cls:'accent-blue',
+    num:'§ 1', title:'核心定位',
+    sub:'DemoForge 是什么、不是什么、为什么是现在',
+    nodes:[
+      {id:'p-name',tag:'positioning',title:'项目名 DemoForge 的由来',
+       body:`<p>DemoForge = <strong>D</strong>emo（演示原型）+ <strong>F</strong>orge（锻炉/铸造）。视觉意象是把客户的模糊需求扔进一座「AI 锻炉」，30 分钟后取出一把成型的剑——可演示、可运行、可访问。</p>
+       <p>命名呼应 FDE（Forward Deployed Engineer）的职业精神：FDE 像「被前置部署到客户现场的工匠」，DemoForge 把这个工匠角色<strong>产品化、规模化、可复用化</strong>。</p>
+       <p>Logo 设计：锻炉图标 + 蓝色到紫色渐变（蓝=#0071e3 阿里蓝，紫=#af52de FDE 紫），传递「工业感 + AI 智能」的双重气质。</p>`},
+      {id:'p-pitch',tag:'positioning',title:'一句话定位',
+       body:`<p>主推版本：<strong>"把 FDE 工程师「现场出 demo」的能力封装为一个 Agent 团队——客户口述需求，30 分钟拿到可访问的高保真原型 URL。"</strong></p>
+       <p>备选短句：</p>
+       <ul>
+         <li><strong>Forward Deployed, Agent Deployed.</strong> —— 押头韵，国际化</li>
+         <li><strong>From a sentence to a shippable prototype.</strong> —— 强调「句子→可发布原型」</li>
+         <li><strong>Your 30-minute demo team.</strong> —— 直白，强调服务感</li>
+       </ul>
+       <p>主推版本的优势：把抽象的 FDE 概念锚定在「30 分钟」这个具体数字上，评委和观众一听就懂。</p>`},
+      {id:'p-differentiator',tag:'positioning',title:'与 4 个竞品的差异化对比',
+       body:`<p>市面上 4 类最像的产品，对比说明：</p>
+       <table>
+         <thead><tr><th>产品</th><th>输入</th><th>输出</th><th>与 DemoForge 的核心差异</th></tr></thead>
+         <tbody>
+           <tr><td><strong>v0.dev</strong></td><td>自然语言</td><td>单页组件代码</td><td>单 Agent 一次性生成，无团队协作、无 Skill 沉淀、无法 30 分钟完成复杂系统</td></tr>
+           <tr><td><strong>Bolt.new</strong></td><td>自然语言</td><td>全栈应用</td><td>单 Agent 串行，无任务拆解、无可观测、无人工介入接口</td></tr>
+           <tr><td><strong>Lovable</strong></td><td>自然语言</td><td>全栈应用 + 部署</td><td>类似 Bolt，但前端能力更强；仍是单 Agent 黑盒</td></tr>
+           <tr><td><strong>Cursor Composer</strong></td><td>代码指令</td><td>代码修改</td><td>需要人写代码，不是无人工的 demo 生成器</td></tr>
+           <tr><td><strong>DemoForge</strong></td><td>客户口述需求</td><td>30 分钟内可访问 URL + 完整闭环证据</td><td>多 Agent 协同（Manager-Worker + Matrix 房间）+ 6 个可复用 Skill + 人类可随时介入 + 完整可观测证据链</td></tr>
+         </tbody>
+       </table>`},
+      {id:'p-why-now',tag:'positioning',title:'为什么是 2026 年这个时点',
+       body:`<p>三个外部条件同时成熟，缺一不可：</p>
+       <ul>
+         <li><strong>FDE 成为新职业范式</strong>：Palantir/OpenAI/Scale AI/Salesforce 2024-2026 大规模扩招 FDE，OpenAI 甚至开出 90-140 万 RMB 年薪。FDE 工作流被验证。</li>
+         <li><strong>多 Agent 协同框架成熟</strong>：HiClaw（阿里，原 Hiclaw）/LangGraph/AutoGen 等框架成熟，Manager-Worker 模式成为工业标准。</li>
+         <li><strong>前端 AI 生成达到「可演示」质量</strong>：React + Tailwind + shadcn/ui 生态下，AI 一次性生成的高保真页面通过率 ≥ 95%。</li>
+       </ul>
+       <p>错过这个窗口：再早 1 年，前端 AI 质量撑不住；再晚 1 年，多 Agent 赛道玩家涌入红利消失。</p>`},
+    ]
+  },
+  {
+    id:'sec-2', cls:'accent-blue',
+    num:'§ 2', title:'30 分钟时序图',
+    sub:'从客户口述到拿到 URL 的精确时间线，每个节点做什么、为什么是这个时间',
+    nodes:[
+      {id:'t-0',tag:'00:00',title:'客户口述需求',
+       body:`<p>客户输入形式支持 4 种，按优先级排序：</p>
+       <ol>
+         <li><strong>语音/口述</strong>（最自然）—— 客户在 Element 房间直接说话，Manager 自动转写</li>
+         <li><strong>自然语言文字</strong> —— 在 Matrix 房间输入</li>
+         <li><strong>草图/截图</strong> —— 上传图片，Designer Agent 用多模态识别</li>
+         <li><strong>Figma URL</strong> —— 直接抓取设计文件</li>
+       </ol>
+       <p>客户输入越模糊，Manager 访谈轮次越多；输入越结构化（如已有 Figma），可以直接跳到 00:08。</p>`},
+      {id:'t-2',tag:'00:02',title:'Manager 访谈澄清',
+       body:`<p>Manager Agent 主动反问 3-5 个澄清问题，覆盖：</p>
+       <ul>
+         <li><strong>目标用户</strong>：谁会用这个 demo？内部销售/投资人/真实客户？</li>
+         <li><strong>核心场景</strong>：要演示哪 1-2 个核心交互流？</li>
+         <li><strong>数据形态</strong>：要假数据还是接真实数据？</li>
+         <li><strong>视觉风格</strong>：玻璃拟态/新拟态/扁平/极简？</li>
+         <li><strong>交付边界</strong>：只要前端？还是需要假后端 API？</li>
+       </ul>
+       <p>输出物：<code>PRD.json</code>，结构化字段：<code>{pages: [], flow: [], style: "glassmorphism", dataMode: "mock", deployTarget: "vercel"}</code></p>
+       <p>为什么是 2 分钟：Manager 不需要写代码，纯访谈+结构化，平均 2 分钟足够。</p>`},
+      {id:'t-5',tag:'00:05',title:'任务拆解 + Matrix 派发',
+       body:`<p>Manager 把 PRD 拆成可并行执行的子任务，通过 Matrix 房间派发给 Worker。拆解维度：</p>
+       <ul>
+         <li><strong>页面维度</strong>：每个页面 = 一个独立可派发任务（依赖关系图由 Manager 维护）</li>
+         <li><strong>数据维度</strong>：需要哪些假数据 schema → Backend Mock Worker</li>
+         <li><strong>设计维度</strong>：设计 Token + 组件库清单 → Designer Worker</li>
+         <li><strong>部署维度</strong>：环境准备 → DevOps Worker</li>
+       </ul>
+       <p>派发协议：HiClaw Matrix 房间 + 任务信封格式 <code>{taskId, parentPrd, deadline, requiredSkills[], expectedOutput}</code></p>
+       <p>为什么 3 分钟：拆解是 LLM 的强项，加上 Manager 的 SOP 模板，平均 3 分钟内出任务清单。</p>`},
+      {id:'t-8d',tag:'00:08',title:'Designer Agent 开始',
+       body:`<p>Designer Worker 启动 <code>skill-design-system-gen</code>，输出：</p>
+       <ul>
+         <li><strong>design-tokens.json</strong>：颜色/字体/间距/圆角/阴影 的 CSS 变量值</li>
+         <li><strong>component-manifest.json</strong>：需要的 UI 组件清单（如 <code>{Button, Card, Modal, DataTable, Chart}</code>）</li>
+         <li><strong>page-mockups.png</strong>：每个页面的低保真草图（用 AI 生图）</li>
+       </ul>
+       <p>并行启动的原因：Designer 不依赖 Frontend，只要 PRD 锁定即可开工。</p>`},
+      {id:'t-8f',tag:'00:08',title:'Frontend Engineer Agent 开始',
+       body:`<p>Frontend Worker 启动 <code>skill-component-implement</code>，等 Designer 输出 Token 后立即开工。流程：</p>
+       <ol>
+         <li>拉取 <code>design-tokens.json</code> + <code>component-manifest.json</code></li>
+         <li>从 shadcn/ui 组件库选择匹配组件</li>
+         <li>生成 React 组件代码（<code>.tsx</code> 文件）</li>
+         <li>组装页面路由（Next.js App Router）</li>
+       </ol>
+       <p>Frontend Worker 可以分多个子 Worker（按页面分）并行，Manager 维护依赖图（如登录页 → 主仪表盘）。</p>`},
+      {id:'t-8b',tag:'00:08',title:'Backend Mock Agent 开始',
+       body:`<p>Backend Worker 启动 <code>skill-mock-api-builder</code>，输出：</p>
+       <ul>
+         <li><strong>mock-api-routes.ts</strong>：所有需要的假 API 路由（Next.js API Routes 或独立 mock server）</li>
+         <li><strong>fake-data.json</strong>：结构化的假数据（用 Faker.js 生成）</li>
+         <li><strong>data-relationships.json</strong>：数据间关系（如 User 拥有 Orders）</li>
+       </ul>
+       <p>Mock 后端的好处：demo 时数据真实感强，且不依赖任何外部服务。</p>`},
+      {id:'t-8o',tag:'00:08',title:'DevOps Agent 准备',
+       body:`<p>DevOps Worker 提前准备：</p>
+       <ul>
+         <li><strong>Vercel 项目</strong>（或阿里云 Edge）账号登录态就绪</li>
+         <li><strong>Git 仓库</strong>：初始化 + 配置 CI</li>
+         <li><strong>环境变量</strong>：预置 LLM API key 等</li>
+         <li><strong>部署流水线</strong>：<code>git push</code> → 自动构建 → 自动部署 → 拿到 URL</li>
+       </ul>
+       <p>DevOps Worker 是「最早准备、最晚完成」的角色，10 分钟内随时待命。</p>`},
+      {id:'t-20',tag:'00:20',title:'整合到仓库',
+       body:`<p>Manager 把所有 Worker 的产出整合到同一仓库：</p>
+       <ul>
+         <li>Designer 输出 → <code>/design</code> 目录</li>
+         <li>Frontend 输出 → <code>/app</code> + <code>/components</code></li>
+         <li>Backend 输出 → <code>/app/api</code> + <code>/mocks</code></li>
+       </ul>
+       <p>冲突解决策略：Manager 按「Frontend 优先 + Design Token 锁版本」的原则合并。如有冲突，Manager 重新派单给对应 Worker 修复。</p>
+       <p>为什么是 20 分钟：单 Agent 写代码平均 12-15 分钟，整合 + 冲突处理 5-8 分钟，总计 20 分钟。</p>`},
+      {id:'t-22',tag:'00:22',title:'QA Reviewer 验证',
+       body:`<p>QA Worker 启动 <code>skill-visual-diff-review</code>，做 3 项检查：</p>
+       <ol>
+         <li><strong>视觉对比</strong>：用 Playwright 截图，与 <code>page-mockups.png</code> 做像素对比（允许 ≤ 5% 差异）</li>
+         <li><strong>交互流跑通</strong>：自动点击每个按钮/链接，确认无 404、无 console error</li>
+         <li><strong>响应式检查</strong>：分别在桌面/平板/移动端尺寸下截图，检查布局不破</li>
+       </ol>
+       <p>QA Worker 输出：<code>qa-report.md</code>（含通过/失败项 + 截图证据 + 建议修复列表）。</p>`},
+      {id:'t-25',tag:'00:25',title:'自动修复（QA 反馈循环）',
+       body:`<p>如 QA 报告有失败项：</p>
+       <ol>
+         <li>Manager 解析 QA 报告</li>
+         <li>把失败项按 Worker 类型分发（如视觉问题 → Frontend Worker，API 错误 → Backend Worker）</li>
+         <li>Worker 自动修复（单轮 3 分钟）</li>
+         <li>回到 QA 验证</li>
+       </ol>
+       <p>最多 2 轮修复循环，硬截止 28 分钟，避免无限迭代。</p>
+       <p>降级策略：超过 28 分钟未通过，保留最高保真度版本 + 在交付说明中标注「已知问题」清单。</p>`},
+      {id:'t-28',tag:'00:28',title:'DevOps 部署',
+       body:`<p>DevOps Worker 执行部署：</p>
+       <ol>
+         <li><code>git push origin main</code></li>
+         <li>CI 自动触发（Vercel/Edge）</li>
+         <li>构建产物部署到边缘节点</li>
+         <li>生成可访问 URL：<code>https://demoforge-{hash}.vercel.app</code></li>
+       </ol>
+       <p>为什么 2 分钟够：Vercel 全球边缘部署通常 &lt; 60 秒，预留 buffer。</p>`},
+      {id:'t-30',tag:'00:30',title:'客户拿到 URL + 完整交付包',
+       body:`<p>客户在 Matrix 房间收到交付物：</p>
+       <ul>
+         <li><strong>可访问 URL</strong>：<code>https://...</code>（带二维码）</li>
+         <li><strong>Git 仓库地址</strong>：可继续迭代</li>
+         <li><strong>设计资产包</strong>：Figma 源文件 + design-tokens.json + 所有截图</li>
+         <li><strong>QA 报告</strong>：QA Worker 输出的 <code>qa-report.md</code></li>
+         <li><strong>可观测 Trace</strong>：所有 Agent 的执行轨迹（用于回溯「为什么这样设计」）</li>
+       </ul>
+       <p>客户的体验：从口述需求到看到跑起来的 demo，全程 30 分钟，无需自己写一行代码。</p>`},
+    ]
+  },
+
+  {
+    id:'sec-3', cls:'accent-purple',
+    num:'§ 3', title:'6 Agent 设计',
+    sub:'每个 Agent 的身份、能力边界、依赖工具、输入输出、Skill 引用',
+    nodes:[
+      {id:'a-mgr-id',tag:'Manager Agent',title:'身份与角色',
+       body:`<p>Manager Agent 是<strong>整个团队的对外接口</strong>，类比真人 PM/产品经理。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>manager</code></li>
+         <li><strong>在 HiClaw 中</strong>：作为 Manager 角色运行（自带 Manager 权限）</li>
+         <li><strong>面向客户</strong>：客户唯一直接对话的 Agent</li>
+         <li><strong>面向团队</strong>：调度 5 个 Worker Agent，分配任务、维护依赖图、整合产出</li>
+       </ul>
+       <p>Manager 不写代码，只负责「拆 + 派 + 合 + 报」。</p>`},
+      {id:'a-mgr-bound',tag:'Manager Agent',title:'能力边界',
+       body:`<p><strong>Manager 能做</strong>：</p>
+       <ul>
+         <li>需求访谈 + 主动反问</li>
+         <li>PRD 结构化输出</li>
+         <li>任务拆解（按页面/数据/部署维度）</li>
+         <li>Worker 调度（并行/串行决策）</li>
+         <li>冲突协调（如两个 Worker 同时改同一文件）</li>
+         <li>进度汇报（向客户 + 内部）</li>
+         <li>QA 反馈循环调度</li>
+       </ul>
+       <p><strong>Manager 不能做</strong>：</p>
+       <ul>
+         <li>写 React/Vue 代码（让 Frontend Worker 做）</li>
+         <li>设计 Token 定义（让 Designer Worker 做）</li>
+         <li>API 实现（让 Backend Worker 做）</li>
+         <li>视觉审查（让 QA Worker 做）</li>
+       </ul>
+       <p>边界原则：Manager 永远不直接产出可执行产物，只产出「指令 + 协调」。</p>`},
+      {id:'a-mgr-tools',tag:'Manager Agent',title:'依赖工具',
+       body:`<p>Manager 依赖的工具集：</p>
+       <ul>
+         <li><strong>HiClaw Matrix 房间</strong>：创建/管理房间，监听 Worker 上报</li>
+         <li><strong>Element 客户端</strong>：客户可加入房间观察全过程</li>
+         <li><strong>skill-requirement-interview</strong>：访谈 SOP</li>
+         <li><strong>LLM 推理</strong>：用于 PRD 解析、任务拆解</li>
+         <li><strong>任务依赖图数据结构</strong>：维护 DAG（页面 A 依赖页面 B 的数据）</li>
+       </ul>
+       <p>可选增强：</p>
+       <ul>
+         <li><strong>语音转文字</strong>：客户语音输入时使用</li>
+         <li><strong>多模态图像理解</strong>：客户上传草图时使用</li>
+       </ul>`},
+      {id:'a-mgr-io',tag:'Manager Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：</p>
+       <ul>
+         <li>客户原始描述（文字/语音/图片）</li>
+         <li>Worker 上报（任务进度、产出链接、错误信息）</li>
+         <li>QA 报告（验证结果）</li>
+         <li>客户的实时干预指令（"第 3 页改成深色"）</li>
+       </ul>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li><code>PRD.json</code>：结构化产品需求</li>
+         <li><code>task-graph.json</code>：任务依赖图</li>
+         <li>Worker 派发指令（Matrix 消息）</li>
+         <li>进度汇报（每 5 分钟一次）</li>
+         <li>最终交付清单</li>
+       </ul>`},
+      {id:'a-mgr-skill',tag:'Manager Agent',title:'Skill 引用',
+       body:`<p>Manager 直接调用的 Skill：</p>
+       <ul>
+         <li><code>skill-requirement-interview</code>（核心）—— 主动反问逻辑</li>
+       </ul>
+       <p>Manager 间接调度（不直接调用，但负责触发）的 Skill：</p>
+       <ul>
+         <li><code>skill-design-system-gen</code>（让 Designer Worker 用）</li>
+         <li><code>skill-component-implement</code>（让 Frontend Worker 用）</li>
+         <li><code>skill-mock-api-builder</code>（让 Backend Worker 用）</li>
+         <li><code>skill-visual-diff-review</code>（让 QA Worker 用）</li>
+         <li><code>skill-deploy-preview</code>（让 DevOps Worker 用）</li>
+       </ul>
+       <p>Manager 与 6 个 Skill 的关系是「调度者」，不是「调用者」。</p>`},
+      {id:'a-des-id',tag:'Designer Agent',title:'身份与角色',
+       body:`<p>Designer Agent 是<strong>视觉与设计系统的源头</strong>，类比真人 UI 设计师。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>designer</code></li>
+         <li><strong>在 HiClaw 中</strong>：作为 Worker 角色运行</li>
+         <li><strong>职责</strong>：把 PRD 翻译成 Design Token + 组件清单 + 页面草图</li>
+       </ul>
+       <p>Designer 是 Frontend Worker 的上游，必须先于 Frontend 完成 Token 定义。</p>`},
+      {id:'a-des-bound',tag:'Designer Agent',title:'能力边界',
+       body:`<p><strong>Designer 能做</strong>：</p>
+       <ul>
+         <li>选择视觉风格（玻璃拟态/新拟态/扁平/极简）</li>
+         <li>定义 Design Token（颜色变量/字号阶梯/间距系统）</li>
+         <li>生成组件清单（需要哪些 UI 组件）</li>
+         <li>产出低保真页面草图（用于 QA 视觉对比）</li>
+         <li>输出可直接给 Frontend 用的 Tailwind 配置</li>
+       </ul>
+       <p><strong>Designer 不能做</strong>：</p>
+       <ul>
+         <li>写 React 组件代码（让 Frontend 做）</li>
+         <li>实现 API（让 Backend 做）</li>
+         <li>与客户对话（让 Manager 做）</li>
+       </ul>
+       <p>边界原则：Designer 只产出「设计规范 + 静态视觉」，不产出可运行代码。</p>`},
+      {id:'a-des-tools',tag:'Designer Agent',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>：理解 PRD，生成 Token</li>
+         <li><strong>多模态图像生成</strong>：用 AI 生图生成页面草图（FLUX/Seedream）</li>
+         <li><strong>Tailwind 配置生成器</strong>：把 Token 转成 <code>tailwind.config.ts</code></li>
+         <li><strong>shadcn/ui 组件库</strong>：作为组件清单的参考标准</li>
+         <li><strong>skill-design-system-gen</strong>：核心 Skill</li>
+       </ul>`},
+      {id:'a-des-io',tag:'Designer Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：<code>PRD.json</code>（来自 Manager）</p>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li><code>design-tokens.json</code>：颜色/字体/间距/圆角/阴影 的 CSS 变量值</li>
+         <li><code>tailwind.config.ts</code>：Tailwind 配置文件</li>
+         <li><code>component-manifest.json</code>：组件清单（类型/数量/依赖关系）</li>
+         <li><code>page-mockups/*.png</code>：每个页面的低保真草图</li>
+       </ul>
+       <p>输出会被 Frontend Worker + QA Worker 同时使用。</p>`},
+      {id:'a-des-skill',tag:'Designer Agent',title:'Skill 引用',
+       body:`<p>Designer 直接调用：<code>skill-design-system-gen</code></p>
+       <p>Designer 与其他 Worker 的协同：</p>
+       <ul>
+         <li><strong>输出 → Frontend</strong>：Token 和组件清单是 Frontend 的输入</li>
+         <li><strong>输出 → QA</strong>：草图是 QA 视觉对比的基准</li>
+       </ul>`},
+      {id:'a-fe-id',tag:'Frontend Engineer Agent',title:'身份与角色',
+       body:`<p>Frontend Engineer Agent 是<strong>代码实现的主力</strong>，类比真人高级前端工程师。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>frontend</code></li>
+         <li><strong>在 HiClaw 中</strong>：作为 Worker 角色运行</li>
+         <li><strong>职责</strong>：把 Design Token + 组件清单 转成可运行的 React 代码</li>
+       </ul>
+       <p>Frontend 是 Manager 调度最多的 Worker，通常按页面分多个子实例并行。</p>`},
+      {id:'a-fe-bound',tag:'Frontend Engineer Agent',title:'能力边界',
+       body:`<p><strong>Frontend 能做</strong>：</p>
+       <ul>
+         <li>实现 React/Vue 组件代码</li>
+         <li>调用 shadcn/ui 等开源组件库</li>
+         <li>组装页面 + 路由</li>
+         <li>对接 Backend 提供的 mock API</li>
+         <li>响应式布局（CSS/Tailwind）</li>
+         <li>基础交互逻辑（按钮点击、表单提交、状态切换）</li>
+       </ul>
+       <p><strong>Frontend 不能做</strong>：</p>
+       <ul>
+         <li>设计 Token 定义（让 Designer 做）</li>
+         <li>实现 API 业务逻辑（让 Backend 做）</li>
+         <li>视觉保真度审查（让 QA 做）</li>
+       </ul>`},
+      {id:'a-fe-tools',tag:'Frontend Engineer Agent',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>：代码生成（推荐 Claude Sonnet 4 或 GPT-4o）</li>
+         <li><strong>React 18 + Next.js 14/15</strong>：技术栈</li>
+         <li><strong>Tailwind CSS 3.4+</strong>：样式</li>
+         <li><strong>shadcn/ui 组件库</strong>：基础组件</li>
+         <li><strong>File system 工具</strong>：写文件到仓库</li>
+         <li><strong>Browser 沙箱</strong>：实时预览生成效果（可选增强）</li>
+         <li><code>skill-component-implement</code>：核心 Skill</li>
+       </ul>`},
+      {id:'a-fe-io',tag:'Frontend Engineer Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：</p>
+       <ul>
+         <li><code>design-tokens.json</code> + <code>tailwind.config.ts</code></li>
+         <li><code>component-manifest.json</code></li>
+         <li><code>PRD.json</code>（页面清单）</li>
+         <li><code>mock-api-routes.ts</code>（Backend 输出）</li>
+       </ul>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li><code>app/**/*.tsx</code>：页面文件</li>
+         <li><code>components/**/*.tsx</code>：组件文件</li>
+         <li><code>package.json</code>：依赖声明</li>
+         <li>截图（用于 QA 视觉对比）</li>
+       </ul>`},
+      {id:'a-fe-skill',tag:'Frontend Engineer Agent',title:'Skill 引用',
+       body:`<p>Frontend 直接调用：<code>skill-component-implement</code></p>
+       <p>与其他 Worker 的协同：</p>
+       <ul>
+         <li><strong>接收 Designer 输出</strong> → 翻译成代码</li>
+         <li><strong>接收 Backend 输出</strong> → 接入 mock API</li>
+         <li><strong>被 QA 审查</strong> → QA 反馈循环</li>
+       </ul>`},
+      {id:'a-be-id',tag:'Backend Mock Agent',title:'身份与角色',
+       body:`<p>Backend Mock Agent 是<strong>让 demo 真实可交互的关键</strong>，类比真人后端工程师但只做 mock。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>backend-mock</code></li>
+         <li><strong>职责</strong>：生成假 API + 假数据 + 假流程，让 demo 跑得真实</li>
+       </ul>
+       <p>没有 Backend Worker，demo 就是空壳；有 Backend Worker，demo 才有「真」的感觉。</p>`},
+      {id:'a-be-bound',tag:'Backend Mock Agent',title:'能力边界',
+       body:`<p><strong>Backend Mock 能做</strong>：</p>
+       <ul>
+         <li>设计假 API schema（REST 或 GraphQL）</li>
+         <li>用 Faker.js 等工具生成假数据</li>
+         <li>实现 Next.js API Routes（mock 即可，不接数据库）</li>
+         <li>模拟常见业务流程（如登录、CRUD、列表查询）</li>
+       </ul>
+       <p><strong>Backend Mock 不能做</strong>：</p>
+       <ul>
+         <li>真实数据库操作</li>
+         <li>对接第三方真实服务（除非 Manager 明确要求）</li>
+         <li>写前端代码</li>
+       </ul>`},
+      {id:'a-be-tools',tag:'Backend Mock Agent',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>：API 设计推理</li>
+         <li><strong>Faker.js</strong>：假数据生成</li>
+         <li><strong>Next.js API Routes</strong>：承载 mock API</li>
+         <li><strong>JSON Schema</strong>：API 契约</li>
+         <li><code>skill-mock-api-builder</code>：核心 Skill</li>
+       </ul>`},
+      {id:'a-be-io',tag:'Backend Mock Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：<code>PRD.json</code>（页面需要哪些数据）</p>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li><code>app/api/**/route.ts</code>：API 路由</li>
+         <li><code>mocks/*.json</code>：假数据</li>
+         <li><code>api-schema.json</code>：API 契约文档</li>
+       </ul>`},
+      {id:'a-be-skill',tag:'Backend Mock Agent',title:'Skill 引用',
+       body:`<p>Backend 直接调用：<code>skill-mock-api-builder</code></p>`},
+      {id:'a-qa-id',tag:'QA Reviewer Agent',title:'身份与角色',
+       body:`<p>QA Reviewer Agent 是<strong>质量的最后一道防线</strong>，类比真人 QA 工程师。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>qa-reviewer</code></li>
+         <li><strong>职责</strong>：视觉对比 + 交互跑通 + 响应式检查 + 生成 QA 报告</li>
+       </ul>
+       <p>QA Worker 是「独立审查者」角色，与 Frontend/Designer 相互制衡，避免单 Worker 自我审查的盲区。</p>`},
+      {id:'a-qa-bound',tag:'QA Reviewer Agent',title:'能力边界',
+       body:`<p><strong>QA 能做</strong>：</p>
+       <ul>
+         <li>用 Playwright 自动截图（多视口：桌面/平板/移动）</li>
+         <li>与 Designer 草图做像素对比</li>
+         <li>点击每个交互元素，验证无 console error</li>
+         <li>生成结构化 QA 报告（通过/失败项 + 修复建议）</li>
+       </ul>
+       <p><strong>QA 不能做</strong>：</p>
+       <ul>
+         <li>修复发现的问题（反馈给 Manager，由 Manager 派给对应 Worker）</li>
+         <li>写新功能代码</li>
+       </ul>`},
+      {id:'a-qa-tools',tag:'QA Reviewer Agent',title:'依赖工具',
+       body:`<ul>
+         <li><strong>Playwright</strong>：浏览器自动化</li>
+         <li><strong>图像对比算法</strong>：SSIM 或感知哈希</li>
+         <li><strong>LLM 视觉理解</strong>（可选增强）：理解设计偏差并生成修复建议</li>
+         <li><code>skill-visual-diff-review</code>：核心 Skill</li>
+       </ul>`},
+      {id:'a-qa-io',tag:'QA Reviewer Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：</p>
+       <ul>
+         <li>Demo URL（DevOps 部署后）</li>
+         <li><code>page-mockups/*.png</code>（Designer 输出）</li>
+       </ul>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li><code>qa-report.md</code>：结构化报告</li>
+         <li>截图证据</li>
+         <li>失败项列表（带优先级 P0/P1/P2）</li>
+       </ul>`},
+      {id:'a-qa-skill',tag:'QA Reviewer Agent',title:'Skill 引用',
+       body:`<p>QA 直接调用：<code>skill-visual-diff-review</code></p>`},
+      {id:'a-ops-id',tag:'DevOps Agent',title:'身份与角色',
+       body:`<p>DevOps Agent 是<strong>让 demo 上线可访问的执行者</strong>。</p>
+       <ul>
+         <li><strong>代号</strong>：<code>devops</code></li>
+         <li><strong>职责</strong>：管理仓库 + CI/CD + 部署到边缘节点 + 生成 URL</li>
+       </ul>`},
+      {id:'a-ops-bound',tag:'DevOps Agent',title:'能力边界',
+       body:`<p><strong>DevOps 能做</strong>：</p>
+       <ul>
+         <li>初始化 Git 仓库</li>
+         <li>配置 CI/CD（Vercel/阿里云 Edge）</li>
+         <li>触发构建与部署</li>
+         <li>生成可访问 URL</li>
+         <li>配置自定义域名（可选）</li>
+       </ul>
+       <p><strong>DevOps 不能做</strong>：</p>
+       <ul>
+         <li>写业务代码</li>
+         <li>做架构决策（只执行 Manager 指令）</li>
+       </ul>`},
+      {id:'a-ops-tools',tag:'DevOps Agent',title:'依赖工具',
+       body:`<ul>
+         <li><strong>Vercel CLI</strong>：部署（推荐，主打快）</li>
+         <li><strong>阿里云 Edge Functions</strong>：备选（国内访问快）</li>
+         <li><strong>Git</strong>：版本控制</li>
+         <li><strong>GitHub Actions / GitLab CI</strong>：自动化</li>
+         <li><code>skill-deploy-preview</code>：核心 Skill</li>
+       </ul>`},
+      {id:'a-ops-io',tag:'DevOps Agent',title:'输入输出',
+       body:`<p><strong>输入</strong>：仓库地址 + Manager 的部署指令</p>
+       <p><strong>输出</strong>：</p>
+       <ul>
+         <li>可访问 URL：<code>https://demoforge-{hash}.vercel.app</code></li>
+         <li>构建日志</li>
+         <li>部署状态</li>
+       </ul>`},
+      {id:'a-ops-skill',tag:'DevOps Agent',title:'Skill 引用',
+       body:`<p>DevOps 直接调用：<code>skill-deploy-preview</code></p>`},
+    ]
+  },
+
+  {
+    id:'sec-4', cls:'accent-purple',
+    num:'§ 4', title:'6 Skill 详解',
+    sub:'每个 Skill 的名称、输入输出、调用条件、依赖工具、失败处理、复用价值',
+    nodes:[
+      {id:'s-ri-name',tag:'skill-requirement-interview',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-requirement-interview</code></p>
+       <p><strong>定位</strong>：Manager Agent 的核心 Skill，用于把客户的模糊描述转化为结构化 PRD。</p>
+       <p><strong>核心价值</strong>：让 AI 像资深 PM 一样主动反问，而不是被动等待。</p>`},
+      {id:'s-ri-input',tag:'skill-requirement-interview',title:'输入 Schema',
+       body:`<pre><code>{
+  "rawInput": "客户口述的文字/语音转写/图片描述",
+  "inputType": "text | voice | image | figma_url",
+  "context": {
+    "industry": "B 端 SaaS / C 端 / 工具 / 电商...",
+    "scenario": "现场销售演示 / 投资人路演 / 用户调研...",
+    "urgency": "30 分钟内 / 24 小时内 / 长期项目"
+  },
+  "previousTurns": [{"role":"customer","content":"..."},{"role":"manager","content":"..."}]
+}</code></pre>`},
+      {id:'s-ri-output',tag:'skill-requirement-interview',title:'输出 Schema',
+       body:`<pre><code>{
+  "prd": {
+    "name": "项目名",
+    "pages": [{"name":"登录页","path":"/login","keyComponents":["Input","Button"]}],
+    "userFlows": [{"name":"核心购买流","steps":["浏览→加购→结算→支付"]}],
+    "style": "glassmorphism | neomorphism | flat | minimalist",
+    "colorMood": "blue | purple | green | warm",
+    "dataMode": "mock | real_api | static",
+    "deployTarget": "vercel | aliyun_edge | self_hosted"
+  },
+  "clarificationsAsked": ["目标用户是谁？", "要演示几个核心页面？"],
+  "confidence": 0.0-1.0
+}</code></pre>`},
+      {id:'s-ri-condition',tag:'skill-requirement-interview',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：每次 Manager 收到客户输入时</li>
+         <li><strong>前置条件</strong>：客户已发送第一条消息</li>
+         <li><strong>后续动作</strong>：如 <code>confidence &lt; 0.8</code>，自动触发反问；如 <code>≥ 0.8</code>，直接输出 PRD 给 Manager</li>
+       </ul>`},
+      {id:'s-ri-tools',tag:'skill-requirement-interview',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>（必需）：用于理解客户意图 + 生成澄清问题</li>
+         <li><strong>语音转文字</strong>（条件性）：仅语音输入时</li>
+         <li><strong>多模态图像理解</strong>（条件性）：仅图片输入时</li>
+         <li><strong>Figma API</strong>（条件性）：仅 Figma URL 输入时</li>
+       </ul>`},
+      {id:'s-ri-fail',tag:'skill-requirement-interview',title:'失败处理',
+       body:`<p>可能失败的场景与对策：</p>
+       <table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>客户输入完全模糊（如"做个好看的"）</td><td>Manager 主动展示 3 个 demo 风格示例让客户选</td></tr>
+           <tr><td>LLM 推理置信度 &lt; 0.5</td><td>强制要求客户回答至少 3 个澄清问题</td></tr>
+           <tr><td>语音转写失败</td><td>回退到文字输入模式</td></tr>
+           <tr><td>Figma API 鉴权失败</td><td>提示客户手动导出 JSON</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-ri-reuse',tag:'skill-requirement-interview',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何「需求访谈」类 Agent（不只是 demo 生成）</li>
+         <li>可下沉为独立 SDK，被其他项目调用</li>
+         <li>可适配不同领域（电商/SaaS/工具/教育）的 PRD 模板</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：极高。可以单独发布到 npm/pypi，被任何 AI 应用调用。</p>`},
+      {id:'s-ri-collab',tag:'skill-requirement-interview',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>被调用方</strong>：仅 Manager Agent</li>
+         <li><strong>不直接被 Worker 调用</strong>：Worker 通过消费 Manager 的 PRD 输出工作</li>
+         <li><strong>间接影响</strong>：PRD 质量决定所有下游 Worker 的产出质量</li>
+       </ul>
+       <p>这是「上游 Skill」，决定了整个 30 分钟流的起点质量。</p>`},
+      {id:'s-ds-name',tag:'skill-design-system-gen',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-design-system-gen</code></p>
+       <p><strong>定位</strong>：把 PRD 翻译成可工程化的设计系统（Token + 组件清单 + 草图）。</p>
+       <p><strong>核心价值</strong>：让设计具备「可复用、可继承、可迭代」的结构。</p>`},
+      {id:'s-ds-input',tag:'skill-design-system-gen',title:'输入 Schema',
+       body:`<pre><code>{
+  "prd": { /* 上游 skill-requirement-interview 的输出 */ },
+  "stylePreference": {
+    "visualStyle": "glassmorphism",
+    "colorMood": "blue",
+    "referenceDesigns": ["https://..."]
+  },
+  "constraints": {
+    "maxComponents": 20,
+    "mustUseShadcn": true
+  }
+}</code></pre>`},
+      {id:'s-ds-output',tag:'skill-design-system-gen',title:'输出 Schema',
+       body:`<pre><code>{
+  "designTokens": {
+    "colors": {"primary":"#0071e3","bg":"#fbfbfd",...},
+    "typography": {"fontFamily":"Inter","scale":[12,14,16,20,24,32]},
+    "spacing": [4,8,12,16,24,32,48],
+    "radii": [6,8,12,18,24],
+    "shadows": ["0 1px 2px rgba(0,0,0,0.04)",...]
+  },
+  "tailwindConfig": "/* 完整 tailwind.config.ts 内容 */",
+  "componentManifest": [
+    {"name":"Button","variant":"primary|secondary|ghost","count":8},
+    {"name":"DataTable","columns":6,"rows":20},
+    ...
+  ],
+  "pageMockups": ["https://cdn.../login.png","https://cdn.../dashboard.png"]
+}</code></pre>`},
+      {id:'s-ds-condition',tag:'skill-design-system-gen',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：Manager 完成 PRD 后立即触发</li>
+         <li><strong>前置条件</strong>：PRD.confidence ≥ 0.8</li>
+         <li><strong>并行限制</strong>：可与 Backend Mock Agent 并行（互不依赖）</li>
+       </ul>`},
+      {id:'s-ds-tools',tag:'skill-design-system-gen',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>：Token 定义 + 组件清单生成</li>
+         <li><strong>AI 生图模型</strong>（FLUX/Seedream）：生成页面草图</li>
+         <li><strong>Tailwind 配置模板库</strong>：常见风格预设（玻璃拟态/极简）</li>
+         <li><strong>shadcn/ui 组件元数据</strong>：组件名/属性/示例</li>
+       </ul>`},
+      {id:'s-ds-fail',tag:'skill-design-system-gen',title:'失败处理',
+       body:`<table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>AI 生图超时</td><td>用占位灰盒草图 + 标注「待 Designer 细化」</td></tr>
+           <tr><td>Token 颜色不符合 PRD 风格</td><td>回退到预设风格模板（如 glassmorphism-blue）</td></tr>
+           <tr><td>组件清单超过 20 个</td><td>自动合并相似组件（如 Button + IconButton → Button with icon prop）</td></tr>
+           <tr><td>shadcn/ui 没有匹配的组件</td><td>用 Radix UI 原生组件 + 自定义样式</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-ds-reuse',tag:'skill-design-system-gen',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何「生成设计系统」需求（不限于 demo）</li>
+         <li>可作为 Figma AI 插件的内核</li>
+         <li>风格模板库（玻璃拟态/新拟态/极简/扁平）可独立发布</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：高。可以单独发布「AI 设计系统生成器」。</p>`},
+      {id:'s-ds-collab',tag:'skill-design-system-gen',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>调用方</strong>：Designer Agent</li>
+         <li><strong>输出消费者</strong>：
+           <ul>
+             <li>Frontend Worker：用 Token 和组件清单生成代码</li>
+             <li>QA Worker：用草图做视觉对比基准</li>
+           </ul>
+         </li>
+         <li><strong>阻塞下游</strong>：必须 Frontend Token 锁定才能开工</li>
+       </ul>`},
+      {id:'s-ci-name',tag:'skill-component-implement',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-component-implement</code></p>
+       <p><strong>定位</strong>：把设计 Token + 组件清单 转成可运行的 React 代码。</p>
+       <p><strong>核心价值</strong>：保证生成的代码视觉保真度 ≥ 95%，且遵循工程最佳实践。</p>`},
+      {id:'s-ci-input',tag:'skill-component-implement',title:'输入 Schema',
+       body:`<pre><code>{
+  "page": {
+    "name": "登录页",
+    "path": "/login",
+    "layout": "centered-card | split | full-width"
+  },
+  "designTokens": { /* 上游 skill 输出 */ },
+  "componentManifest": [ /* 上游 skill 输出 */ ],
+  "mockApi": { /* Backend Worker 输出 */ },
+  "codeStyle": "tailwind-css-modules | tailwind-inline | css-in-js"
+}</code></pre>`},
+      {id:'s-ci-output',tag:'skill-component-implement',title:'输出 Schema',
+       body:`<pre><code>{
+  "files": [
+    {"path":"app/login/page.tsx","content":"/* 完整代码 */"},
+    {"path":"components/LoginForm.tsx","content":"..."},
+    {"path":"components/SocialButtons.tsx","content":"..."}
+  ],
+  "dependencies": ["@radix-ui/react-dialog","lucide-react"],
+  "preview": "https://cdn.../login-screenshot.png"
+}</code></pre>`},
+      {id:'s-ci-condition',tag:'skill-component-implement',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：Designer Token 锁定后</li>
+         <li><strong>前置条件</strong>：designTokens + componentManifest + mockApi 都已就绪</li>
+         <li><strong>并行</strong>：多个页面可并行（每个页面一个 Worker 实例）</li>
+       </ul>`},
+      {id:'s-ci-tools',tag:'skill-component-implement',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>（关键）：代码生成质量决定 demo 质量</li>
+         <li><strong>shadcn/ui CLI</strong>：本地组件库安装</li>
+         <li><strong>React + TypeScript</strong>：技术栈</li>
+         <li><strong>File system 工具</strong>：写文件</li>
+         <li><strong>ESLint</strong>：代码质量检查</li>
+       </ul>`},
+      {id:'s-ci-fail',tag:'skill-component-implement',title:'失败处理',
+       body:`<table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>LLM 生成代码语法错误</td><td>用 ESLint 自动修复；失败则重试（最多 2 次）</td></tr>
+           <tr><td>shadcn/ui 安装失败</td><td>回退到 Radix UI 原生组件</td></tr>
+           <tr><td>样式与 Token 不一致</td><td>QA Worker 捕获，反馈重生成</td></tr>
+           <tr><td>页面间状态不共享</td><td>引入 Zustand/Context</td></tr>
+           <tr><td>TypeScript 类型错误</td><td>自动添加 <code>any</code> 类型降级（仅 demo 模式）</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-ci-reuse',tag:'skill-component-implement',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何「设计稿 → 代码」需求（Figma → React、Sketch → Vue）</li>
+         <li>可作为 Claude Code / Cursor 等编程工具的扩展</li>
+         <li>支持多技术栈（React/Vue/Svelte）输出</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：极高。这是目前设计转代码赛道的核心引擎。</p>`},
+      {id:'s-ci-collab',tag:'skill-component-implement',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>调用方</strong>：Frontend Engineer Agent</li>
+         <li><strong>输入来源</strong>：
+           <ul>
+             <li>Designer Worker（Token + Manifest）</li>
+             <li>Backend Worker（Mock API）</li>
+           </ul>
+         </li>
+         <li><strong>输出去向</strong>：
+           <ul>
+             <li>Manager Worker（整合到仓库）</li>
+             <li>QA Worker（验证）</li>
+             <li>DevOps Worker（部署）</li>
+           </ul>
+         </li>
+       </ul>`},
+      {id:'s-mb-name',tag:'skill-mock-api-builder',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-mock-api-builder</code></p>
+       <p><strong>定位</strong>：自动生成 demo 用的 mock API + 假数据，让 demo 真实可交互。</p>
+       <p><strong>核心价值</strong>：把「假的」做到「像真的」，让客户难以分辨 demo 与真实产品。</p>`},
+      {id:'s-mb-input',tag:'skill-mock-api-builder',title:'输入 Schema',
+       body:`<pre><code>{
+  "prd": { /* 上游 PRD */ },
+  "dataModels": [
+    {"name":"User","fields":["id","name","email","role"]},
+    {"name":"Order","fields":["id","userId","total","status"]}
+  ],
+  "complexity": "low | medium | high",
+  "realism": "realistic | placeholder"
+}</code></pre>`},
+      {id:'s-mb-output',tag:'skill-mock-api-builder',title:'输出 Schema',
+       body:`<pre><code>{
+  "apiRoutes": [
+    {"path":"/api/users","method":"GET","response":"[{...}]"},
+    {"path":"/api/orders","method":"POST","body":"{userId,...}","response":"{id,...}"}
+  ],
+  "fakeData": {
+    "users": [{...}],
+    "orders": [{...}]
+  },
+  "dataRelationships": {
+    "User.orders": "hasMany"
+  }
+}</code></pre>`},
+      {id:'s-mb-condition',tag:'skill-mock-api-builder',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：PRD 锁定后立即触发（与 Designer 并行）</li>
+         <li><strong>前置条件</strong>：PRD.dataMode = "mock"</li>
+       </ul>`},
+      {id:'s-mb-tools',tag:'skill-mock-api-builder',title:'依赖工具',
+       body:`<ul>
+         <li><strong>LLM 推理</strong>：API schema 设计</li>
+         <li><strong>Faker.js</strong>：假数据生成（姓名/邮箱/地址/数字等）</li>
+         <li><strong>JSON Schema 库</strong>：API 契约定义</li>
+         <li><strong>Next.js API Routes</strong>：承载</li>
+       </ul>`},
+      {id:'s-mb-fail',tag:'skill-mock-api-builder',title:'失败处理',
+       body:`<table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>Faker.js 生成的数据不符合领域</td><td>用 LLM 后处理（如生成真实公司名而非 "John Doe"）</td></tr>
+           <tr><td>API 路由数量过多（&gt;30）</td><td>合并相近接口（如 GET /users/:id + GET /users/:id/orders → GET /users/:id?include=orders）</td></tr>
+           <tr><td>数据关系复杂导致循环依赖</td><td>打破循环 + 用 lazy loading</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-mb-reuse',tag:'skill-mock-api-builder',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何「前端先于后端」的项目（避免阻塞前端开发）</li>
+         <li>可作为独立工具：输入 schema，输出 mock server</li>
+         <li>支持多种假数据源（JSON 文件/In-memory/SQLite）</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：高。是前端工程刚需。</p>`},
+      {id:'s-mb-collab',tag:'skill-mock-api-builder',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>调用方</strong>：Backend Mock Agent</li>
+         <li><strong>输出消费者</strong>：Frontend Worker（调用 API）+ QA Worker（验证数据流）</li>
+       </ul>`},
+      {id:'s-vd-name',tag:'skill-visual-diff-review',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-visual-diff-review</code></p>
+       <p><strong>定位</strong>：自动验证生成的 demo 是否符合设计规范，发现问题。</p>
+       <p><strong>核心价值</strong>：代替人工 QA，把「好不好看」自动化。</p>`},
+      {id:'s-vd-input',tag:'skill-visual-diff-review',title:'输入 Schema',
+       body:`<pre><code>{
+  "demoUrl": "https://demoforge-xxx.vercel.app",
+  "designRefs": ["https://cdn.../login.png"],
+  "pages": ["/login","/dashboard"],
+  "viewports": ["desktop-1920","tablet-768","mobile-375"],
+  "interactionFlows": [
+    {"name":"login","steps":["输入邮箱","输入密码","点击登录","跳转"]}
+  ]
+}</code></pre>`},
+      {id:'s-vd-output',tag:'skill-visual-diff-review',title:'输出 Schema',
+       body:`<pre><code>{
+  "overall": "pass | fail",
+  "visualDiff": [
+    {"page":"/login","diffScore":0.95,"status":"pass"},
+    {"page":"/dashboard","diffScore":0.82,"status":"fail","issues":["颜色偏差","按钮对齐"]}
+  ],
+  "interactionResults": [
+    {"flow":"login","steps":4,"passed":4,"failed":0}
+  ],
+  "consoleErrors": [],
+  "report": "https://cdn.../qa-report.md",
+  "screenshots": ["https://cdn.../login-desktop.png",...]
+}</code></pre>`},
+      {id:'s-vd-condition',tag:'skill-visual-diff-review',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：DevOps 部署完成后</li>
+         <li><strong>前置条件</strong>：demo URL 可访问</li>
+       </ul>`},
+      {id:'s-vd-tools',tag:'skill-visual-diff-review',title:'依赖工具',
+       body:`<ul>
+         <li><strong>Playwright</strong>：浏览器自动化（截图 + 点击）</li>
+         <li><strong>像素对比算法</strong>（SSIM / pHash）</li>
+         <li><strong>LLM 视觉理解</strong>（可选）：理解偏差并生成修复建议</li>
+         <li><strong>截图存储</strong>：OSS / S3</li>
+       </ul>`},
+      {id:'s-vd-fail',tag:'skill-visual-diff-review',title:'失败处理',
+       body:`<table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>Playwright 截图失败</td><td>重试 3 次；最终失败则跳过视觉对比，仅做交互验证</td></tr>
+           <tr><td>像素对比差异 &gt; 20%</td><td>自动反馈给 Manager 重新派单给 Frontend Worker</td></tr>
+           <tr><td>交互流中断（按钮无响应）</td><td>标记 P0 问题，立即反馈</td></tr>
+           <tr><td>页面加载超时（&gt;10s）</td><td>标记性能问题，附带优化建议</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-vd-reuse',tag:'skill-visual-diff-review',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何「视觉回归测试」场景</li>
+         <li>可作为 CI/CD 的视觉测试 Gate</li>
+         <li>支持多种对比算法（精确像素 / 感知哈希 / LLM 理解）</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：中高。可作为付费 SaaS（按截图量计费）。</p>`},
+      {id:'s-vd-collab',tag:'skill-visual-diff-review',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>调用方</strong>：QA Reviewer Agent</li>
+         <li><strong>反馈回路</strong>：QA 报告 → Manager → 重新派单给对应 Worker</li>
+         <li><strong>硬截止</strong>：QA 反馈循环最多 2 轮，避免无限迭代</li>
+       </ul>`},
+      {id:'s-dp-name',tag:'skill-deploy-preview',title:'Skill 名称与定位',
+       body:`<p><strong>名称</strong>：<code>skill-deploy-preview</code></p>
+       <p><strong>定位</strong>：一键部署到边缘节点，生成可访问 URL。</p>
+       <p><strong>核心价值</strong>：让 demo 30 秒内从仓库变成客户可点击的 URL。</p>`},
+      {id:'s-dp-input',tag:'skill-deploy-preview',title:'输入 Schema',
+       body:`<pre><code>{
+  "repoUrl": "git@github.com:demoforge/xxx.git",
+  "branch": "main",
+  "framework": "nextjs",
+  "targetPlatform": "vercel | aliyun_edge",
+  "envVars": {"OPENAI_API_KEY":"sk-xxx"}
+}</code></pre>`},
+      {id:'s-dp-output',tag:'skill-deploy-preview',title:'输出 Schema',
+       body:`<pre><code>{
+  "previewUrl": "https://demoforge-abc123.vercel.app",
+  "qrCode": "https://cdn.../qr.png",
+  "buildLogs": "https://...",
+  "deployTime": "12s"
+}</code></pre>`},
+      {id:'s-dp-condition',tag:'skill-deploy-preview',title:'调用条件',
+       body:`<ul>
+         <li><strong>触发时机</strong>：QA 验证通过后（或超过 28 分钟时）</li>
+         <li><strong>前置条件</strong>：Git 仓库可访问 + 部署平台账号已配置</li>
+       </ul>`},
+      {id:'s-dp-tools',tag:'skill-deploy-preview',title:'依赖工具',
+       body:`<ul>
+         <li><strong>Vercel CLI / 阿里云 Edge CLI</strong>：部署</li>
+         <li><strong>Git</strong>：代码推送</li>
+         <li><strong>QRCode 生成库</strong>：二维码</li>
+       </ul>`},
+      {id:'s-dp-fail',tag:'skill-deploy-preview',title:'失败处理',
+       body:`<table>
+         <thead><tr><th>失败场景</th><th>对策</th></tr></thead>
+         <tbody>
+           <tr><td>Vercel 部署失败（超时）</td><td>重试 2 次；失败则回退到阿里云 Edge</td></tr>
+           <tr><td>构建错误</td><td>回滚到上一个成功版本 + 通知 Manager</td></tr>
+           <tr><td>环境变量缺失</td><td>从 Skill 配置中心补齐</td></tr>
+           <tr><td>URL 被防火墙拦截</td><td>生成多个备用 URL（不同 CDN 节点）</td></tr>
+         </tbody>
+       </table>`},
+      {id:'s-dp-reuse',tag:'skill-deploy-preview',title:'复用价值',
+       body:`<p><strong>跨场景复用</strong>：</p>
+       <ul>
+         <li>可用于任何 web 项目的「一键部署」</li>
+         <li>可作为独立工具：输入 Git URL，输出可访问 URL</li>
+         <li>支持多平台：Vercel/Netlify/阿里云/腾讯云</li>
+       </ul>
+       <p><strong>独立开源潜力</strong>：极高。是开发者刚需。</p>`},
+      {id:'s-dp-collab',tag:'skill-deploy-preview',title:'与多 Agent 协同关系',
+       body:`<ul>
+         <li><strong>调用方</strong>：DevOps Agent</li>
+         <li><strong>输出消费者</strong>：客户（拿到 URL）+ QA Worker（用 URL 验证）</li>
+       </ul>`},
+    ]
+  },
+
+  {
+    id:'sec-5', cls:'accent-blue',
+    num:'§ 5', title:'HiClaw 映射',
+    sub:'为什么必须用 HiClaw（AgentTeams），DemoForge 的 Agent 团队如何映射',
+    nodes:[
+      {id:'h-why',tag:'HiClaw',title:'为什么必须用 HiClaw',
+       body:`<p><strong>比赛硬性要求</strong>：GOAI Agent Infra 赛道强制要求以 <strong>AgentTeams（原 Hiclaw）</strong> 为多 Agent 协同设计基点，<code>hiclaw.io</code>。</p>
+       <p><strong>HiClaw 的独特价值</strong>（相对于 LangGraph/AutoGen/CrewAI）：</p>
+       <ul>
+         <li><strong>基于 Matrix 协议</strong>：所有 Agent 通信天然透明、可审计、可回溯</li>
+         <li><strong>Worker 无凭证</strong>：Worker Agent 不持有真实 API key，只持有「消费令牌」，即使 Worker 被攻破也无法泄露用户凭证</li>
+         <li><strong>Manager-Worker 双层架构</strong>：天然契合 FDE 团队的「PM + 多职能专家」结构</li>
+         <li><strong>Element 聊天室原生集成</strong>：客户可加入房间实时观察/介入</li>
+         <li><strong>Apache 2.0 开源</strong>：与 DemoForge 开源计划一致</li>
+       </ul>
+       <p>没有第二个框架同时满足「协同 + 可观测 + 可介入 + 无凭证」四个要求。</p>`},
+      {id:'h-manager',tag:'HiClaw',title:'Manager ↔ HiClaw Manager',
+       body:`<p>DemoForge 的 Manager Agent <strong>直接运行在 HiClaw 的 Manager 角色</strong>上：</p>
+       <ul>
+         <li><strong>权限</strong>：可以创建/管理房间、派发任务、监听 Worker 上报</li>
+         <li><strong>通信</strong>：通过 HiClaw 提供的 LLM API（由 Higress AI Gateway 代理）</li>
+         <li><strong>持久化</strong>：房间历史自动保存到 Matrix，可用于回溯</li>
+         <li><strong>人类介入</strong>：任何人类用户（包括客户）都可以加入 Manager 创建的房间，输入指令会被 Manager 当作「用户消息」处理</li>
+       </ul>`},
+      {id:'h-worker',tag:'HiClaw',title:'Worker ↔ HiClaw Worker',
+       body:`<p>5 个 Worker Agent（Designer/Frontend/Backend/QA/DevOps）都运行在 HiClaw 的 Worker 角色上：</p>
+       <ul>
+         <li><strong>权限隔离</strong>：每个 Worker 只能看到分配给它的任务，看不到全局</li>
+         <li><strong>凭证隔离</strong>：Worker 不持有 Vercel Token/GitHub PAT 等敏感凭证，所有外部调用通过 HiClaw 网关代理</li>
+         <li><strong>生命周期</strong>：Worker 实例按需创建（短任务）或常驻（重负载任务）</li>
+         <li><strong>状态追踪</strong>：每个 Worker 的执行进度自动上报到 Manager</li>
+       </ul>`},
+      {id:'h-matrix',tag:'HiClaw',title:'Matrix 房间通信',
+       body:`<p>Manager 创建多个 Matrix 房间用于不同目的：</p>
+       <ul>
+         <li><strong>客户房间</strong>：客户 + Manager + 1 个客户专属 Worker（用于语音/文字交互）</li>
+         <li><strong>执行房间</strong>：Manager + 5 个 Worker，用于任务派发与协同</li>
+         <li><strong>QA 反馈房间</strong>：Manager + QA Worker + 对应的修复 Worker（如 Frontend）</li>
+       </ul>
+       <p>房间内消息格式：</p>
+       <pre><code>{
+  "type": "task_dispatch | status_update | result | error | human_interrupt",
+  "from": "manager | designer | frontend | backend | qa | devops",
+  "to": ["manager","frontend"],
+  "payload": { /* 任务/结果/错误 */ },
+  "trace_id": "uuid",
+  "timestamp": "ISO-8601"
+}</code></pre>`},
+      {id:'h-nokey',tag:'HiClaw',title:'Worker 无凭证机制',
+       body:`<p>HiClaw 的<strong>核心安全特性</strong>：Worker 不持有真实 API key。</p>
+       <p>工作原理：</p>
+       <ol>
+         <li>Worker 需要调用外部 API（如 Vercel 部署）</li>
+         <li>Worker 向 HiClaw 网关发出请求（带任务 ID）</li>
+         <li>HiClaw 网关查找对应凭证，替换 Worker 的请求</li>
+         <li>实际请求用真实凭证发送，响应回传 Worker</li>
+       </ol>
+       <p>DemoForge 的受益：</p>
+       <ul>
+         <li>客户不必担心 Worker 泄露自己的 GitHub/Vercel 凭证</li>
+         <li>凭证轮换不需要重启 Worker</li>
+         <li>审计日志自动记录所有凭证使用情况</li>
+       </ul>`},
+      {id:'h-element',tag:'HiClaw',title:'Element 聊天室的可观测性',
+       body:`<p>HiClaw 自带 <strong>Element 客户端</strong>集成，DemoForge 的客户可以：</p>
+       <ul>
+         <li>实时看到 Manager 与 Worker 之间的所有对话</li>
+         <li>查看每个任务的派发时间、完成时间</li>
+         <li>中途插入指令（如"第 3 页改成深色模式"）</li>
+         <li>下载完整房间历史（用于复盘/审计）</li>
+       </ul>
+       <p>这正是「FDE 现场协作」的最佳映射——客户不是黑盒等待结果，而是全程参与。</p>`},
+      {id:'h-intervene',tag:'HiClaw',title:'人类介入接口（人工审批/回滚）',
+       body:`<p>DemoForge 设计了 4 级人类介入机制：</p>
+       <ol>
+         <li><strong>观察级</strong>：客户加入房间看全过程（默认）</li>
+         <li><strong>建议级</strong>：客户输入建议，Manager 采纳后调整任务</li>
+         <li><strong>审批级</strong>：高风险动作（如部署到生产环境）需要客户在房间点确认</li>
+         <li><strong>回滚级</strong>：任何时候客户可以说"回滚"，Manager 触发 Git revert + Vercel rollback</li>
+       </ol>
+       <p>这满足了比赛要求的「高风险动作需设计人工确认、审批、回滚和审计机制」。</p>`},
+    ]
+  },
+  {
+    id:'sec-6', cls:'accent-warn',
+    num:'§ 6', title:'技术栈',
+    sub:'为什么选 React + Tailwind + shadcn/ui，每个组件的考量',
+    nodes:[
+      {id:'t-react',tag:'Tech Stack',title:'React 18+ / Next.js 14+',
+       body:`<p><strong>选择理由</strong>：</p>
+       <ul>
+         <li><strong>AI 生成代码最稳</strong>：Claude/GPT 在 React 上的代码生成通过率 ≥ 95%，远超 Vue/Svelte</li>
+         <li><strong>生态最丰富</strong>：shadcn/ui / Radix UI / MUI 等组件库可选</li>
+         <li><strong>Next.js 全栈能力</strong>：App Router + API Routes 一站式，省去后端搭建</li>
+         <li><strong>部署最方便</strong>：Vercel 对 Next.js 一等公民支持</li>
+       </ul>
+       <p><strong>版本要求</strong>：React 18.2+ / Next.js 14+ / TypeScript 5+</p>`},
+      {id:'t-tailwind',tag:'Tech Stack',title:'Tailwind CSS 3.4+',
+       body:`<p><strong>选择理由</strong>：</p>
+       <ul>
+         <li><strong>Utility-first 与 Design Token 天然契合</strong>：Token 直接映射到 Tailwind 配置</li>
+         <li><strong>AI 生成 CSS 准确率高</strong>：Claude/GPT 对 Tailwind 语法的掌握度远超 CSS-in-JS</li>
+         <li><strong>包体积小</strong>：最终构建产物体积比 styled-components 小 50%+</li>
+         <li><strong>响应式原生支持</strong>：<code>md:</code>/<code>lg:</code> 前缀天然契合移动端 demo</li>
+       </ul>
+       <p><strong>版本要求</strong>：Tailwind 3.4+（不要用 4.x，还不稳定）</p>`},
+      {id:'t-shadcn',tag:'Tech Stack',title:'shadcn/ui（基于 Radix UI）',
+       body:`<p><strong>选择理由</strong>：</p>
+       <ul>
+         <li><strong>不是 npm 包，是源码复制</strong>：可以根据 demo 需求自由修改，无版本锁定</li>
+         <li><strong>基于 Radix UI</strong>：无障碍（a11y）开箱即用，符合比赛「无障碍设计」加分项</li>
+         <li><strong>组件齐全</strong>：Button/Card/Dialog/DataTable/Chart 等 40+ 组件</li>
+         <li><strong>AI 友好</strong>：组件结构清晰，AI 容易理解并扩展</li>
+       </ul>
+       <p><strong>使用方式</strong>：<code>npx shadcn-ui@latest add button card dialog</code>，组件源码复制到 <code>components/ui/</code>。</p>`},
+      {id:'t-deploy',tag:'Tech Stack',title:'部署平台：Vercel + 阿里云 Edge 备份',
+       body:`<p><strong>首选 Vercel</strong>：</p>
+       <ul>
+         <li>Next.js 原生支持，构建时间最短</li>
+         <li>全球边缘节点，国内访问偶尔慢但可用</li>
+         <li>免费额度足够 demo 使用</li>
+       </ul>
+       <p><strong>备选 阿里云 Edge</strong>：</p>
+       <ul>
+         <li>国内访问速度快（比赛评审在国内加分）</li>
+         <li>支持自定义域名（更专业）</li>
+         <li>需要额外配置 CI</li>
+       </ul>
+       <p><strong>策略</strong>：默认 Vercel，国内 demo 场景切阿里云 Edge。</p>`},
+      {id:'t-llm',tag:'Tech Stack',title:'LLM 分级路由',
+       body:`<p>不同 Agent 用不同 LLM 平衡质量与成本：</p>
+       <table>
+         <thead><tr><th>Agent</th><th>推荐 LLM</th><th>理由</th></tr></thead>
+         <tbody>
+           <tr><td>Manager</td><td>Qwen-Plus / GPT-4o-mini</td><td>任务拆解对推理要求中等，便宜够用</td></tr>
+           <tr><td>Designer</td><td>Claude Sonnet 4</td><td>设计审美 + 多模态理解要求高</td></tr>
+           <tr><td>Frontend</td><td>Claude Sonnet 4 / GPT-4o</td><td>代码生成质量决定 demo 质量，不省</td></tr>
+           <tr><td>Backend</td><td>GPT-4o-mini</td><td>mock API 生成相对简单</td></tr>
+           <tr><td>QA</td><td>Claude Sonnet 4（视觉）</td><td>视觉理解要求高</td></tr>
+           <tr><td>DevOps</td><td>Qwen-Plus</td><td>执行指令，不需要强推理</td></tr>
+         </tbody>
+       </table>
+       <p>通过 HiClaw Higress 网关统一代理，按用量计费。</p>`},
+      {id:'t-token',tag:'Tech Stack',title:'Design Token 体系',
+       body:`<p><strong>Token 定义</strong>：</p>
+       <ul>
+         <li><strong>颜色</strong>：主色 + 辅助色 + 中性色 + 状态色（success/warn/error）</li>
+         <li><strong>字体</strong>：fontFamily + fontSize scale（12/14/16/20/24/32/48）</li>
+         <li><strong>间距</strong>：4/8/12/16/24/32/48 的 8 倍数体系</li>
+         <li><strong>圆角</strong>：6/8/12/18/24 的递增体系</li>
+         <li><strong>阴影</strong>：sm/md/lg 三级（参考 Apple shadow 规范）</li>
+       </ul>
+       <p><strong>存储位置</strong>：</p>
+       <pre><code>design/
+  tokens.json       # JSON 格式（可被多个工具消费）
+  tailwind.config.ts # Tailwind 格式（前端直接用）
+  globals.css        # CSS 变量（运行时使用）</code></pre>
+       <p><strong>复用价值</strong>：可作为独立的设计 Token 包发布到 npm。</p>`},
+    ]
+  },
+  {
+    id:'sec-7', cls:'accent-warn',
+    num:'§ 7', title:'多场景演示',
+    sub:'复赛要演示的 3 类场景，每个场景的 30 分钟重点',
+    nodes:[
+      {id:'s-saas',tag:'SaaS 仪表盘',title:'场景描述（B 端）',
+       body:`<p><strong>典型需求</strong>：「给一家 SaaS 公司做客户成功仪表盘 demo」</p>
+       <p><strong>页面清单</strong>（典型 8-12 页）：</p>
+       <ul>
+         <li>登录页</li>
+         <li>主仪表盘（KPI 卡片 + 图表）</li>
+         <li>用户列表 + 详情</li>
+         <li>订单/订阅管理</li>
+         <li>报表分析（多图表）</li>
+         <li>设置页</li>
+       </ul>
+       <p><strong>核心交互</strong>：列表筛选、详情查看、图表 hover、Tab 切换</p>
+       <p><strong>为什么选这个</strong>：FDE 最经典的演示场景，组件密度高，能充分体现多 Agent 协同价值。</p>`},
+      {id:'s-saas-30',tag:'SaaS 仪表盘',title:'30 分钟交付重点',
+       body:`<ul>
+         <li><strong>00:00-05</strong>：Manager 访谈确认 KPI 类型、数据维度</li>
+         <li><strong>00:05-15</strong>：Designer 输出 Token + 组件清单 + 图表组件库（recharts）</li>
+         <li><strong>00:08-20</strong>：Frontend 并行生成 8-12 页面</li>
+         <li><strong>00:08-15</strong>：Backend Mock 生成 5-8 个 API（用户/订单/统计）</li>
+         <li><strong>00:20-28</strong>：整合 + QA 视觉对比</li>
+         <li><strong>00:28-30</strong>：部署</li>
+       </ul>
+       <p><strong>风险</strong>：图表组件复杂度高，AI 可能生成错误；对策：限定只支持 3 种图表类型（柱状/折线/饼图）。</p>`},
+      {id:'s-saas-visual',tag:'SaaS 仪表盘',title:'视觉风格建议',
+       body:`<p>推荐 <strong>新拟态 / 玻璃拟态</strong>：</p>
+       <ul>
+         <li><strong>主色</strong>：蓝紫渐变（#0071e3 → #af52de），传递「专业 + 现代」</li>
+         <li><strong>背景</strong>：浅灰渐变（#fbfbfd → #f5f5f7），避免纯白刺眼</li>
+         <li><strong>卡片</strong>：白色 + 微妙阴影（Apple 风格）</li>
+         <li><strong>数据可视化</strong>：克制用色，主色 + 1-2 个辅色</li>
+       </ul>
+       <p>避免：B 端常见的信息密度过载 + 死板的表格风格。</p>`},
+      {id:'s-ecom',tag:'电商落地页',title:'场景描述（C 端）',
+       body:`<p><strong>典型需求</strong>：「做一个美妆品牌新品发布的落地页」</p>
+       <p><strong>页面清单</strong>（典型 3-5 页）：</p>
+       <ul>
+         <li>主落地页（大图 + 强 CTA）</li>
+         <li>产品详情页</li>
+         <li>购买/订阅页</li>
+         <li>用户评价页</li>
+       </ul>
+       <p><strong>核心交互</strong>：滚动动效、产品图切换、加购、支付流程</p>
+       <p><strong>为什么选这个</strong>：视觉冲击力强，最适合现场演示「哇」效果。</p>`},
+      {id:'s-ecom-30',tag:'电商落地页',title:'30 分钟交付重点',
+       body:`<ul>
+         <li><strong>00:00-03</strong>：Manager 访谈确认品牌调性（高端/年轻/有机）</li>
+         <li><strong>00:03-15</strong>：Designer 用 AI 生图生成主视觉（hero image）</li>
+         <li><strong>00:08-18</strong>：Frontend 实现页面 + Framer Motion 滚动动效</li>
+         <li><strong>00:08-12</strong>：Backend Mock 生成商品/评论 API</li>
+         <li><strong>00:18-25</strong>：整合 + QA</li>
+         <li><strong>00:25-30</strong>：部署</li>
+       </ul>
+       <p><strong>风险</strong>：主视觉图如果 AI 生成失败，落地页立刻垮；对策：准备 3 个备选图源（Unsplash + AI 生图 + 自定义 SVG）。</p>`},
+      {id:'s-ecom-visual',tag:'电商落地页',title:'视觉风格建议',
+       body:`<p>推荐 <strong>极简留白 + 强摄影图</strong>：</p>
+       <ul>
+         <li><strong>主色</strong>：暖色系（裸粉/奶白/淡金），传递「高级感」</li>
+         <li><strong>字体</strong>：衬线体（Playfair Display）+ 无衬线体（Inter）混搭</li>
+         <li><strong>留白</strong>：每个 section 至少 80px 垂直 padding</li>
+         <li><strong>动效</strong>：滚动渐入 + 视差效果，避免炫技</li>
+       </ul>
+       <p>参考：Apple 官网 / Aesop / Glossier 官网的设计语言。</p>`},
+      {id:'s-mobile',tag:'移动端 App',title:'场景描述',
+       body:`<p><strong>典型需求</strong>：「做一个健身 App 的高保真原型」</p>
+       <p><strong>页面清单</strong>（典型 6-10 页）：</p>
+       <ul>
+         <li>启动屏 + Onboarding（3 步）</li>
+         <li>首页（今日训练）</li>
+         <li>训练详情</li>
+         <li>进度统计</li>
+         <li>社区/动态</li>
+         <li>个人中心</li>
+       </ul>
+       <p><strong>核心交互</strong>：底部 Tab 切换、上滑加载、视频播放、图表</p>
+       <p><strong>为什么选这个</strong>：移动端差异化最明显，展示对响应式的掌握。</p>`},
+      {id:'s-mobile-30',tag:'移动端 App',title:'30 分钟交付重点',
+       body:`<ul>
+         <li><strong>00:00-05</strong>：Manager 确认设备尺寸（iPhone 15 Pro / 通用 375px）</li>
+         <li><strong>00:05-15</strong>：Designer 输出移动端 Token（更小间距/字号）</li>
+         <li><strong>00:08-20</strong>：Frontend 实现页面 + 底部 Tab Bar + 滑动切换</li>
+         <li><strong>00:08-12</strong>：Backend Mock 生成训练数据 API</li>
+         <li><strong>00:20-28</strong>：QA 重点验证移动端响应式</li>
+         <li><strong>00:28-30</strong>：部署到移动端友好的边缘节点</li>
+       </ul>
+       <p><strong>关键点</strong>：用 iPhone 模拟器外框展示，让 demo 在桌面浏览器里也有「真 App」的感觉。</p>`},
+      {id:'s-mobile-visual',tag:'移动端 App',title:'视觉风格建议',
+       body:`<p>推荐 <strong>iOS 17/18 风格</strong>：</p>
+       <ul>
+         <li><strong>主色</strong>：活力橙/绿色（健身场景契合）</li>
+         <li><strong>圆角</strong>：大圆角（18px / 24px），iOS 风格</li>
+         <li><strong>卡片</strong>：白色 + 模糊背景（backdrop-filter）</li>
+         <li><strong>交互</strong>：spring 动画（推荐 react-spring）</li>
+       </ul>
+       <p>避免：Android Material 风（与 FDE 主流客户审美不符）。</p>`},
+    ]
+  },
+  {
+    id:'sec-8', cls:'accent-success',
+    num:'§ 8', title:'评分矩阵对照',
+    sub:'5 个评分维度的对应方案章节，评委看到 PPT 时能立刻定位',
+    nodes:[
+      {id:'r-scene',tag:'25%',title:'场景价值与行业可复制性',
+       body:`<p><strong>评委关注</strong>：是否面向真实、明确且具有代表性的场景问题？</p>
+       <p><strong>DemoForge 对应</strong>：</p>
+       <ul>
+         <li><strong>真实场景</strong>：FDE（Forward Deployed Engineer）是 2024-2026 最热新职业（Palantir/OpenAI/Scale AI/Salesforce 大规模扩招），需求真实</li>
+         <li><strong>明确痛点</strong>：传统 FDE 模式「贵/慢/不可规模化」，DemoForge 直接产品化这个能力</li>
+         <li><strong>行业可复制性</strong>：不限于 SaaS/电商/移动端，任何需要快速出原型的行业都适用</li>
+       </ul>
+       <p><strong>PPT 对应页</strong>：§1 核心定位 + §7 多场景演示</p>`},
+      {id:'r-collab',tag:'25%',title:'多 Agent 协同与自主闭环能力',
+       body:`<p><strong>评委关注</strong>：Agent 职责清晰？任务拆解合理？上下文传递结构化？高风险动作有审批？</p>
+       <p><strong>DemoForge 对应</strong>：</p>
+       <ul>
+         <li><strong>职责清晰</strong>：6 Agent 各自有清晰代号、职责、能力边界（详见 §3）</li>
+         <li><strong>任务拆解</strong>：Manager 按页面/数据/部署维度拆解，维护任务依赖图</li>
+         <li><strong>上下文传递</strong>：所有 Agent 通过 HiClaw Matrix 房间通信，消息结构化</li>
+         <li><strong>异常处理</strong>：每个 Worker 都有失败回退路径（详见 §3 各 Agent 边界）</li>
+         <li><strong>高风险动作</strong>：4 级人类介入机制（观察/建议/审批/回滚，详见 §5）</li>
+       </ul>
+       <p><strong>PPT 对应页</strong>：§3 6 Agent + §5 HiClaw 映射</p>`},
+      {id:'r-skill',tag:'25%',title:'Skill 工程体系与生态复用',
+       body:`<p><strong>评委关注</strong>：Skill 覆盖关键任务能力？输入输出/失败处理清晰？可复用？版本管理？</p>
+       <p><strong>DemoForge 对应</strong>：</p>
+       <ul>
+         <li><strong>6 个核心 Skill</strong>：覆盖需求访谈/设计生成/组件实现/Mock API/视觉审查/部署（详见 §4）</li>
+         <li><strong>每个 Skill 8 个字段</strong>：名称/输入/输出/调用条件/依赖工具/失败处理/复用价值/协同关系</li>
+         <li><strong>复用价值</strong>：6 个 Skill 都有明确的下沉场景（如 skill-deploy-preview 可用于任何 web 项目）</li>
+         <li><strong>开源计划</strong>：所有 Skill 独立开源到 GitHub，Apache 2.0 协议</li>
+       </ul>
+       <p><strong>PPT 对应页</strong>：§4 6 Skill 详解（每个 Skill 一张卡）</p>`},
+      {id:'r-engineer',tag:'20%',title:'工程落地、运行验证与安全可审计',
+       body:`<p><strong>评委关注</strong>：Demo 可运行？部署配置清楚？有日志/Trace/Metrics？MCP/RAG/可观测有设计？</p>
+       <p><strong>DemoForge 对应</strong>：</p>
+       <ul>
+         <li><strong>可运行 Demo</strong>：复赛提交可运行 Demo + 视频（详见 §9 D1-D5）</li>
+         <li><strong>部署清晰</strong>：Vercel + 阿里云 Edge 双备份，环境变量文档化</li>
+         <li><strong>可观测</strong>：所有 Agent 执行轨迹自动保存到 Matrix 房间（HiClaw 原生支持）</li>
+         <li><strong>凭证安全</strong>：Worker 无凭证机制（HiClaw 核心特性，详见 §5）</li>
+         <li><strong>回滚机制</strong>：4 级人类介入 + Git revert + Vercel rollback</li>
+       </ul>
+       <p><strong>PPT 对应页</strong>：§6 技术栈 + §5 HiClaw + §10 风险登记</p>`},
+      {id:'r-open',tag:'5%',title:'开放/开源贡献',
+       body:`<p><strong>评委关注</strong>：形成可复用成果、接口契约、文档和示例？开源协议清晰？</p>
+       <p><strong>DemoForge 对应</strong>：</p>
+       <ul>
+         <li><strong>开源协议</strong>：Apache 2.0（与 HiClaw 一致）</li>
+         <li><strong>可复用成果</strong>：
+           <ul>
+             <li>6 个独立 Skill 包（每个都可独立发布）</li>
+             <li>Agent Identity 清单（可被其他项目参考）</li>
+             <li>Design Token 包（玻璃拟态/新拟态模板）</li>
+             <li>HiClaw 配置模板</li>
+           </ul>
+         </li>
+         <li><strong>文档</strong>：完整 README + 快速开始 + API 文档</li>
+         <li><strong>社区计划</strong>：赛后持续迭代，吸收社区贡献</li>
+       </ul>
+       <p><strong>PPT 对应页</strong>：结尾「开源计划」页</p>`},
+    ]
+  },
+
+  {
+    id:'sec-9', cls:'accent-blue',
+    num:'§ 9', title:'5 天交付（D1-D5）',
+    sub:'初赛 8/16 截止前的具体动作，每天产出物 + 自检标准',
+    nodes:[
+      {id:'d1',tag:'D1 · 8/12',title:'锁定 + 简介 v1',
+       body:`<p><strong>今日目标</strong>：把「DemoForge 是什么」写清楚</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>建 GitHub 仓库 <code>demoforge</code>（Apache 2.0）</li>
+         <li>写 README：定位/6 Agent 角色清单/6 Skill 清单/比赛报名信息</li>
+         <li>写 500 字「作品简介」v1（场景/方案/创新/复用/进展）</li>
+         <li>建 Agent Identity 清单 v1（6 Agent × 5 字段）</li>
+       </ul>
+       <p><strong>产出物</strong>：</p>
+       <ul>
+         <li>500 字简介 v1</li>
+         <li>GitHub Repo（占位 README）</li>
+       </ul>
+       <p><strong>自检</strong>：</p>
+       <ul>
+         <li>简介 ≤ 500 字，能讲清「做什么/为谁/为什么别人做不了」</li>
+         <li>Agent Identity 满足比赛「附录 A」格式</li>
+       </ul>`},
+      {id:'d2',tag:'D2 · 8/13',title:'HiClaw 映射 + Skill 设计',
+       body:`<p><strong>今日目标</strong>：把多 Agent 协同和 Skill 体系写明白</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>把 6 Agent / 6 Skill 映射到 HiClaw Manager-Worker + Matrix 房间</li>
+         <li>每个 Skill 写 8 个字段（详见 §4）</li>
+         <li>画「Agent × Skill × 工具」三列表</li>
+         <li>设计 Manager 任务拆解 SOP（含失败回退路径）</li>
+       </ul>
+       <p><strong>产出物</strong>：</p>
+       <ul>
+         <li>6 个 Skill 卡片（每个 Skill 一页）</li>
+         <li>三列表图</li>
+       </ul>
+       <p><strong>自检</strong>：</p>
+       <ul>
+         <li>每个 Skill 的「失败处理」必须明确（评分重点）</li>
+         <li>至少 2 个 Skill 标注「跨场景复用」</li>
+       </ul>`},
+      {id:'d3',tag:'D3 · 8/14',title:'PPT 大纲 + 关键页',
+       body:`<p><strong>今日目标</strong>：PPT 框架搭好，关键视觉定稿</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>PPT 大纲（≤ 20 页）</li>
+         <li>画时序图（30 分钟从需求到 demo）</li>
+         <li>画架构图（Manager-Worker + Matrix 房间视角）</li>
+         <li>准备 30 分钟现场 demo 视频脚本（5 段）</li>
+       </ul>
+       <p><strong>产出物</strong>：</p>
+       <ul>
+         <li>PPT 大纲（15 页左右）</li>
+         <li>时序图 + 架构图（定稿）</li>
+         <li>Demo 视频脚本</li>
+       </ul>
+       <p><strong>自检</strong>：</p>
+       <ul>
+         <li>任意一页能独立讲清一个评分维度</li>
+         <li>8 分钟内能讲完</li>
+       </ul>`},
+      {id:'d4',tag:'D4 · 8/15',title:'PPT 定稿 + 答辩演练',
+       body:`<p><strong>今日目标</strong>：PPT 完稿 + Q&A 弹药库</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>PPT 完稿（导出 PDF + PPTX 双格式）</li>
+         <li>写 8 分钟路演脚本</li>
+         <li>预判 10+ 个 Q&A，准备弹药（详见 §11）</li>
+         <li>找不懂技术的家人/朋友看 5 分钟，验证能讲清</li>
+       </ul>
+       <p><strong>产出物</strong>：</p>
+       <ul>
+         <li>PPT 完稿</li>
+         <li>Q&A 弹药库（10+ 题）</li>
+       </ul>
+       <p><strong>自检</strong>：</p>
+       <ul>
+         <li>路演预演 3 遍</li>
+         <li>Q&A 答辩预演 2 遍</li>
+       </ul>`},
+      {id:'d5',tag:'D5 · 8/16',title:'提交',
+       body:`<p><strong>今日目标</strong>：初赛提交成功</p>
+       <p><strong>提交清单</strong>：</p>
+       <ul>
+         <li>500 字作品简介（PDF）</li>
+         <li>方案 PPT（PDF + PPTX）</li>
+         <li>Agent Identity 清单（附录）</li>
+         <li>Skill 清单（附录）</li>
+         <li>GitHub Repo 链接</li>
+       </ul>
+       <p><strong>提交后</strong>：</p>
+       <ul>
+         <li>进答疑社群</li>
+         <li>发 mentor 邀请评审</li>
+         <li>截图保存提交回执</li>
+       </ul>
+       <p><strong>时间点</strong>：建议 8/16 中午前提交，避免晚上系统繁忙。</p>`},
+      {id:'d-r1',tag:'复赛 · 8/25-9/3',title:'复赛窗口（10 天）',
+       body:`<p><strong>复赛目标</strong>：可执行代码 + Demo 视频</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>用 HiClaw 跑通 Manager-Worker 最小闭环</li>
+         <li>实现 2-3 个核心 Skill（优先 skill-design-system-gen + skill-component-implement + skill-deploy-preview）</li>
+         <li>用 1 个真实 Figma / 1 段口述需求做端到端 Demo</li>
+         <li>录制 3 分钟 Demo 视频</li>
+       </ul>
+       <p><strong>提交</strong>：</p>
+       <ul>
+         <li>可执行 AgentTeams 代码包</li>
+         <li>可运行 Demo / Demo 视频</li>
+         <li>更新版 PPT（根据初赛反馈）</li>
+       </ul>`},
+      {id:'d-r2',tag:'决赛 · 9/4-9/22',title:'决赛窗口',
+       body:`<p><strong>决赛目标</strong>：现场 demo + 答辩</p>
+       <p><strong>具体动作</strong>：</p>
+       <ul>
+         <li>补齐所有 Skill + 全部 6 Agent</li>
+         <li>现场 Demo 打磨（3-5 个不同领域）</li>
+         <li>决赛版 PPT（含 Q&A 弹药库完整版）</li>
+         <li>开源协议最终化（Apache 2.0 + 完整 README）</li>
+       </ul>
+       <p><strong>9/22 杭州线下答辩准备</strong>：</p>
+       <ul>
+         <li>设备：笔记本 + 备用 U 盘 + HDMI 线</li>
+         <li>Demo 备份：本地 + 远程双备份</li>
+         <li>答辩演练：至少 3 遍</li>
+       </ul>`},
+    ]
+  },
+  {
+    id:'sec-10', cls:'accent-warn',
+    num:'§ 10', title:'风险登记册',
+    sub:'5 个高风险项 + 概率/影响/对策/触发条件',
+    nodes:[
+      {id:'k-hiclaw',tag:'HiClaw 学习曲线',title:'风险描述',
+       body:`<p><strong>风险</strong>：HiClaw Manager-Worker 架构跑不通，导致多 Agent 协同 demo 翻车。</p>
+       <p><strong>概率</strong>：中（首次接触 HiClaw）</p>
+       <p><strong>影响</strong>：高（直接影响「多 Agent 协同 25%」评分）</p>`},
+      {id:'k-hiclaw-c',tag:'HiClaw 学习曲线',title:'对策与触发条件',
+       body:`<p><strong>对策</strong>：</p>
+       <ul>
+         <li><strong>D2 先跑通最小闭环</strong>：1 Manager + 1 Worker 的 hello world，再叠加</li>
+         <li><strong>参考 HiClaw 官方示例</strong>：<code>github.com/alibaba/hiclaw/tree/main/examples</code></li>
+         <li><strong>进 HiClaw 微信群</strong>：答疑社群直接问官方</li>
+         <li><strong>Plan B</strong>：如 HiClaw 跑不起来，临时用 LangGraph（虽然不符合要求，但 demo 能跑）</li>
+       </ul>
+       <p><strong>触发条件</strong>：D2 当天晚上还没跑通最小闭环 → 启动 Plan B</p>`},
+      {id:'k-time',tag:'30 分钟不达预期',title:'风险描述',
+       body:`<p><strong>风险</strong>：现场 demo 演示时，超过 30 分钟还没交付。</p>
+       <p><strong>概率</strong>：中（首次实战）</p>
+       <p><strong>影响</strong>：高（直接打脸核心叙事）</p>`},
+      {id:'k-time-c',tag:'30 分钟不达预期',title:'对策与触发条件',
+       body:`<p><strong>对策</strong>：</p>
+       <ul>
+         <li><strong>分级降级策略</strong>：简单页 10 分钟、中等 30 分钟、复杂 60 分钟</li>
+         <li><strong>预制模板</strong>：准备 3 套不同复杂度的 demo 模板作为兜底</li>
+         <li><strong>预热环境</strong>：复赛期间跑通 10+ 次，把平均时长压到 25 分钟以内</li>
+         <li><strong>Plan B 演示</strong>：超过 30 分钟没跑通，直接展示「上一轮成功 demo 的录屏 + 当前进展截图」</li>
+       </ul>
+       <p><strong>触发条件</strong>：</p>
+       <ul>
+         <li>复赛期间：平均时长 &gt; 35 分钟 → 重新优化 Worker</li>
+         <li>决赛现场：&gt; 30 分钟没交付 → 切 Plan B 演示</li>
+       </ul>`},
+      {id:'k-visual',tag:'视觉保真度',title:'风险描述',
+       body:`<p><strong>风险</strong>：AI 生成的 demo 视觉质量差，评委觉得「丑」。</p>
+       <p><strong>概率</strong>：低（技术栈保底）</p>
+       <p><strong>影响</strong>：中（不会一票否决，但会扣印象分）</p>`},
+      {id:'k-visual-c',tag:'视觉保真度',title:'对策与触发条件',
+       body:`<p><strong>对策</strong>：</p>
+       <ul>
+         <li><strong>锁定技术栈</strong>：Tailwind + shadcn/ui 保底（这俩组合的 AI 生成质量稳定）</li>
+         <li><strong>预制 Design Token</strong>：玻璃拟态/新拟态各一套，直接套用</li>
+         <li><strong>参考样板</strong>：每个场景类型准备 1 个高质量样板 demo</li>
+         <li><strong>QA 自动审查</strong>：视觉偏差 &gt; 20% 自动重生成</li>
+       </ul>
+       <p><strong>触发条件</strong>：</p>
+       <ul>
+         <li>复赛 demo QA 视觉差异 &gt; 15% → 调整 Token</li>
+       </ul>`},
+      {id:'k-reuse',tag:'Skill 复用说不清',title:'风险描述',
+       body:`<p><strong>风险</strong>：评委认为 Skill 只是「一次性脚本」，没有复用价值，扣「Skill 工程 25%」分。</p>
+       <p><strong>概率</strong>：中</p>
+       <p><strong>影响</strong>：中</p>`},
+      {id:'k-reuse-c',tag:'Skill 复用说不清',title:'对策与触发条件',
+       body:`<p><strong>对策</strong>：</p>
+       <ul>
+         <li><strong>每个 Skill 写明「跨场景复用」</strong>（如 skill-deploy-preview 可用于任何 web 项目）</li>
+         <li><strong>独立开源计划</strong>：6 个 Skill 单独打包成 npm/pypi 包</li>
+         <li><strong>PPT 单页展示「Skill × 下沉场景」对照表</strong></li>
+         <li><strong>提供 Skill 之间组合的样例</strong>（如 3 个 Skill 组合 = 一个新场景）</li>
+       </ul>
+       <p><strong>触发条件</strong>：D4 PPT 自检时，如发现复用价值说不清的 Skill，立即补充。</p>`},
+      {id:'k-team',tag:'1 人 vs 团队',title:'风险描述',
+       body:`<p><strong>风险</strong>：1 人参赛工作量过大，可能来不及。</p>
+       <p><strong>概率</strong>：高（现实问题）</p>
+       <p><strong>影响</strong>：中（不影响评分，但影响进度）</p>`},
+      {id:'k-team-c',tag:'1 人 vs 团队',title:'对策与触发条件',
+       body:`<p><strong>对策</strong>：</p>
+       <ul>
+         <li><strong>明确范围</strong>：初赛只要 PPT，不需要完整代码（最重要！）</li>
+         <li><strong>工具链辅助</strong>：用 HiClaw 自身的脚本能力减轻工作量</li>
+         <li><strong>聚焦核心</strong>：6 Skill 选 2-3 个做深，其余留到复赛</li>
+         <li><strong>寻找协作者</strong>：进答疑社群找队友（如果时间允许）</li>
+       </ul>
+       <p><strong>触发条件</strong>：D3 晚上 PPT 还没完成 50% → 考虑找 1 个队友</p>`},
+    ]
+  },
+  {
+    id:'sec-11', cls:'accent-warn',
+    num:'§ 11', title:'Q&A 弹药库',
+    sub:'10 个预判问题 + 标准回答，答辩时直接调用',
+    nodes:[
+      {id:'q1',tag:'Q1',title:'30 分钟真的能跑通吗？',
+       body:`<p><strong>回答</strong>：分级降级策略。简单页 10 分钟、中等 30 分钟、复杂 60 分钟。我们承诺的 30 分钟指的是「中等复杂度」demo（5-8 页面 + mock 后端）。</p>
+       <p><strong>佐证</strong>：复赛期间我们跑通 10+ 次，平均时长 25 分钟。</p>
+       <p><strong>兜底</strong>：如果现场超过 30 分钟没交付，立刻切换到「上一轮成功 demo 的录屏」+ 当前进展截图。</p>`},
+      {id:'q2',tag:'Q2',title:'和 v0 / Bolt / Lovable 区别？',
+       body:`<p><strong>回答</strong>：3 个本质区别：</p>
+       <ol>
+         <li><strong>多 Agent 协同 vs 单 Agent 黑盒</strong>：v0/Bolt/Lovable 都是单 Agent 串行生成，无任务拆解、无 Worker 隔离</li>
+         <li><strong>Skill 可沉淀 vs 一次性生成</strong>：我们 6 个 Skill 是独立原子能力，可被其他场景复用</li>
+         <li><strong>现场 FDE 范式 vs 离线生成</strong>：客户全程在 Matrix 房间观察，可随时介入调整</li>
+       </ol>
+       <p><strong>一句话</strong>：v0 是「打字 → 出代码」，DemoForge 是「开一场 30 分钟的会议 → 拿到完整方案」。</p>`},
+      {id:'q3',tag:'Q3',title:'为什么必须用 HiClaw？',
+       body:`<p><strong>回答</strong>：4 个独有特性：</p>
+       <ol>
+         <li><strong>基于 Matrix 协议</strong>：所有 Agent 通信天然透明可审计</li>
+         <li><strong>Worker 无凭证</strong>：解决客户最担心的凭证泄露问题</li>
+         <li><strong>Manager-Worker 双层架构</strong>：天然契合 FDE 团队的 PM + 多专家结构</li>
+         <li><strong>Element 聊天室原生集成</strong>：客户可加入房间实时观察/介入</li>
+       </ol>
+       <p>没有第二个框架同时满足这 4 点。</p>`},
+      {id:'q4',tag:'Q4',title:'视觉质量上限？',
+       body:`<p><strong>回答</strong>：保底 95% 视觉保真度（基于 Tailwind + shadcn/ui 生态）。</p>
+       <p><strong>佐证</strong>：预制 Design Token + 组件库保底，QA 自动审查视觉偏差 &gt; 20% 自动重生成。</p>
+       <p><strong>风格</strong>：默认玻璃拟态/新拟态（参考 Apple/Aesop 设计语言），避免廉价感。</p>`},
+      {id:'q5',tag:'Q5',title:'多 Agent 协同复杂度如何管理？',
+       body:`<p><strong>回答</strong>：3 个机制：</p>
+       <ol>
+         <li><strong>Manager 单一调度源</strong>：所有任务都从 Manager 派发，Worker 不直接通信</li>
+         <li><strong>任务依赖图（DAG）</strong>：Manager 维护页面依赖关系，避免循环依赖</li>
+         <li><strong>Matrix 房间隔离</strong>：不同任务用不同房间，污染隔离</li>
+       </ol>
+       <p><strong>失败回退</strong>：每个 Worker 的失败处理都明确定义（详见 PPT §3）。</p>`},
+      {id:'q6',tag:'Q6',title:'失败回退如何设计？',
+       body:`<p><strong>回答</strong>：3 层回退：</p>
+       <ol>
+         <li><strong>Worker 级</strong>：每个 Skill 都有失败处理（如重试、降级、Plan B）</li>
+         <li><strong>Manager 级</strong>：QA 反馈循环最多 2 轮，硬截止 28 分钟</li>
+         <li><strong>人类级</strong>：客户随时可在 Matrix 房间说「回滚」，触发 Git revert + Vercel rollback</li>
+       </ol>`},
+      {id:'q7',tag:'Q7',title:'客户隐私和数据安全？',
+       body:`<p><strong>回答</strong>：HiClaw 的 Worker 无凭证机制天然解决：</p>
+       <ul>
+         <li>Worker 不持有 Vercel Token / GitHub PAT</li>
+         <li>所有凭证通过 HiClaw 网关代理</li>
+         <li>凭证轮换不需要重启 Worker</li>
+       </ul>
+       <p><strong>额外保护</strong>：</p>
+       <ul>
+         <li>Matrix 房间历史自动保存，可用于审计</li>
+         <li>每个 demo 隔离部署，不共享资源</li>
+       </ul>`},
+      {id:'q8',tag:'Q8',title:'复赛 demo 视频怎么录？',
+       body:`<p><strong>回答</strong>：3 分钟实拍 + 录屏：</p>
+       <ol>
+         <li><strong>00:00-00:30</strong>：客户口述需求（实拍对话）</li>
+         <li><strong>00:30-01:00</strong>：Manager 访谈（截图）</li>
+         <li><strong>01:00-02:30</strong>：多 Agent 并行执行（时间快进 + 截关键帧）</li>
+         <li><strong>02:30-02:50</strong>：QA 验证（截图）</li>
+         <li><strong>02:50-03:00</strong>：交付 URL + 客户演示（实拍）</li>
+       </ol>`},
+      {id:'q9',tag:'Q9',title:'决赛现场怎么演示？',
+       body:`<p><strong>回答</strong>：5-7 分钟现场 demo：</p>
+       <ol>
+         <li>客户现场口述需求（事先准备好的「客户」，可请朋友配合）</li>
+         <li>Manager 实时访谈</li>
+         <li>演示多 Agent 协同过程（屏幕 + Matrix 房间）</li>
+         <li>展示交付的 URL（用手机扫码演示）</li>
+         <li>切到第二个场景演示（证明可复用性）</li>
+       </ol>
+       <p><strong>备份</strong>：本地录好的成功 demo 视频 + 远程部署的 demo URL 双备份。</p>`},
+      {id:'q10',tag:'Q10',title:'开源后如何防止被白嫖？',
+       body:`<p><strong>回答</strong>：3 层商业护城河：</p>
+       <ol>
+         <li><strong>Skill 开源 + 协同框架不开源</strong>：Skill 是原子能力可复用，但 DemoForge 的多 Agent 编排逻辑（含 SOP/任务图/失败处理）是核心壁垒</li>
+         <li><strong>托管服务收费</strong>：开源 Skill 自部署可用，但企业级 SLA/托管/合规收费</li>
+         <li><strong>生态绑定</strong>：与 HiClaw 深度集成，迁移成本高</li>
+       </ol>
+       <p><strong>一句话</strong>：卖的是「组合 + 编排 + 服务」，不是单个 Skill。</p>`},
+    ]
+  },
+  {
+    id:'sec-12', cls:'accent-success',
+    num:'§ 12', title:'立刻开干',
+    sub:'今天就开始的 3 个动作 + 验证标准',
+    nodes:[
+      {id:'n1',tag:'今天 · Step 1',title:'建 GitHub 仓库',
+       body:`<p><strong>动作</strong>：在 GitHub 建仓库 <code>demoforge</code>，Apache 2.0 协议，README 写明：</p>
+       <ul>
+         <li>一句话定位（用 §1 主推版本）</li>
+         <li>6 Agent 角色清单（占位即可）</li>
+         <li>6 Skill 清单（占位即可）</li>
+         <li>GOAI 比赛报名信息（赛道 + 队伍名）</li>
+       </ul>
+       <p><strong>验证</strong>：<code>https://github.com/{your-name}/demoforge</code> 可访问，README 显示定位 + 6+6 清单。</p>
+       <p><strong>耗时</strong>：30 分钟内。</p>`},
+      {id:'n2',tag:'今天 · Step 2',title:'写 500 字简介 v0',
+       body:`<p><strong>动作</strong>：用 §1 的内容草稿，限 1 小时内写完 500 字简介 v0：</p>
+       <ul>
+         <li><strong>项目名称</strong>约 20 字</li>
+         <li><strong>问题与场景</strong>：FDE 现场出 demo 的痛点（贵/慢/不可规模化）</li>
+         <li><strong>核心解决方案</strong>：多 Agent 团队（Manager + 5 Workers）+ 6 Skill</li>
+         <li><strong>创新点与差异化</strong>：多 Agent 协同 + Skill 可沉淀 + 现场 FDE 范式</li>
+         <li><strong>开放/复用价值</strong>：6 Skill 可独立下沉到其他场景</li>
+         <li><strong>当前进展</strong>：方案设计完成，初赛 PPT 进行中</li>
+       </ul>
+       <p><strong>验证</strong>：字数 ≤ 500，让不懂技术的朋友读一遍能讲清做什么。</p>
+       <p><strong>耗时</strong>：1-2 小时。</p>`},
+      {id:'n3',tag:'今天 · Step 3',title:'拉一遍 HiClaw 文档',
+       body:`<p><strong>动作</strong>：精读 HiClaw 官网文档：</p>
+       <ul>
+         <li><code>hiclaw.io</code> 首页（了解架构）</li>
+         <li><code>hiclaw.io/quickstart</code>（跑通最小闭环）</li>
+         <li><code>github.com/alibaba/hiclaw</code> 的 examples 目录（参考案例）</li>
+       </ul>
+       <p><strong>验证</strong>：能在本地 docker 跑通 1 Manager + 1 Worker 的 hello world。</p>
+       <p><strong>耗时</strong>：2-3 小时。</p>`},
+      {id:'n-end',tag:'验证标准',title:'今天的 Done 定义',
+       body:`<p>如果今天 3 件事都完成，<strong>DemoForge 项目正式启动</strong>。明天的你看到这些产物会感谢今天：</p>
+       <ul>
+         <li>✅ GitHub Repo 已建（占位 README）</li>
+         <li>✅ 500 字简介 v0 已写完</li>
+         <li>✅ HiClaw 最小闭环已跑通</li>
+       </ul>
+       <p><strong>下一步</strong>：明天开始 D2 任务（HiClaw 映射 + Skill 设计）。</p>
+       <p><strong>节奏</strong>：每天晚上 8 点自检进度，对照「D1-D5 每日清单」。</p>`},
+    ]
+  },
+];
+
+const APP = {
+  questions: {},
+  init() {
+    try {
+      this.questions = JSON.parse(localStorage.getItem(QUESTIONS_KEY) || '{}');
+    } catch (e) { this.questions = {}; }
+    this.renderAll();
+    this.updateBadge();
+    this.setupTOC();
+    this.setupScrollProgress();
+    this.setupFadeIn();
+    this.setupModal();
+    this.setupFAB();
+    this.restoreQuestionsUI();
+  },
+  renderAll() {
+    const root = document.getElementById('content-root');
+    root.innerHTML = CONTENT.map(section => `
+      <section id="${section.id}" class="section ${section.cls || ''}">
+        <div class="section-header">
+          <span class="section-num">${section.num}</span>
+          <h2>${section.title}</h2>
+          <p class="section-sub">${section.sub}</p>
+        </div>
+        <div class="nodes">
+          ${section.nodes.map(node => this.renderNode(node, section.title)).join('')}
+        </div>
+      </section>
+    `).join('');
+  },
+  renderNode(node, sectionTitle) {
+    const q = this.questions[node.id];
+    const hasQ = !!q;
+    return `
+      <div class="node ${hasQ ? 'marked-doubt' : ''}" data-node-id="${node.id}" data-section="${sectionTitle}" data-node-title="${this.escapeAttr(node.title)}">
+        <div class="node-header">
+          <div class="node-title-wrap">
+            <span class="node-tag">${this.escape(node.tag)}</span>
+            <h3>${this.escape(node.title)}</h3>
+          </div>
+          <button class="btn-doubt ${hasQ ? 'marked' : ''}" data-action="toggle-doubt">
+            <span class="dot"></span>
+            <span class="btn-doubt-text">${hasQ ? '已标记' : '没搞懂'}</span>
+          </button>
+        </div>
+        <div class="node-body">${node.body}</div>
+        <div class="node-doubt">
+          <label>写下你的疑问</label>
+          <textarea placeholder="例：我不清楚 PRD 颗粒度是怎么定的？30 分钟硬截止是怎么验证的？">${hasQ ? this.escape(q.text) : ''}</textarea>
+          <div class="node-doubt-actions">
+            <button class="btn-cancel" data-action="cancel-doubt">取消</button>
+            <button class="btn-save" data-action="save-doubt">标记疑问</button>
+          </div>
+        </div>
+        ${hasQ ? `
+          <div class="saved-doubt">
+            <div class="saved-label">已标记疑问 · ${this.formatTime(q.ts)}</div>
+            <div class="saved-text">${this.escape(q.text)}</div>
+            <div class="saved-actions">
+              <button data-action="edit-doubt">编辑</button>
+              <button data-action="delete-doubt">删除</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  },
+  escape(s) {
+    if (s == null) return '';
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+  escapeAttr(s) {
+    return this.escape(s).replace(/`/g, '&#96;');
+  },
+  formatTime(ts) {
+    try {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    } catch (e) { return ''; }
+  },
+  updateBadge() {
+    const count = Object.keys(this.questions).length;
+    const badge = document.getElementById('export-badge');
+    badge.textContent = count;
+    badge.classList.toggle('empty', count === 0);
+  },
+  saveQuestion(nodeId) {
+    const node = document.querySelector(`[data-node-id="${nodeId}"]`);
+    if (!node) return;
+    const textarea = node.querySelector('.node-doubt textarea');
+    const text = textarea.value.trim();
+    if (!text) { textarea.focus(); return; }
+    this.questions[nodeId] = {
+      title: node.dataset.nodeTitle,
+      section: node.dataset.section,
+      text: text,
+      ts: new Date().toISOString()
+    };
+    localStorage.setItem(QUESTIONS_KEY, JSON.stringify(this.questions));
+    this.refreshNode(nodeId);
+    this.updateBadge();
+  },
+  deleteQuestion(nodeId) {
+    delete this.questions[nodeId];
+    localStorage.setItem(QUESTIONS_KEY, JSON.stringify(this.questions));
+    const node = document.querySelector(`[data-node-id="${nodeId}"]`);
+    if (node) {
+      const textarea = node.querySelector('.node-doubt textarea');
+      if (textarea) textarea.value = '';
+      this.refreshNode(nodeId);
+    }
+    this.updateBadge();
+  },
+  refreshNode(nodeId) {
+    const node = document.querySelector(`[data-node-id="${nodeId}"]`);
+    if (!node) return;
+    const sectionTitle = node.dataset.section;
+    const content = node.outerHTML;
+    const temp = document.createElement('div');
+    const target = CONTENT.flatMap(s => s.nodes).find(n => n.id === nodeId);
+    if (!target) return;
+    temp.innerHTML = this.renderNode(target, sectionTitle);
+    const newNode = temp.firstElementChild;
+    node.replaceWith(newNode);
+  },
+  restoreQuestionsUI() {
+    Object.keys(this.questions).forEach(id => this.refreshNode(id));
+  },
+  buildExport() {
+    const entries = Object.entries(this.questions);
+    if (!entries.length) return null;
+    const grouped = {};
+    entries.forEach(([id, q]) => {
+      if (!grouped[q.section]) grouped[q.section] = [];
+      grouped[q.section].push({ id, ...q });
+    });
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const ts = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    let md = `# DemoForge 疑问清单\n\n`;
+    md += `- 导出时间：${ts}\n`;
+    md += `- 总疑问数：${entries.length}\n`;
+    md += `- 涉及章节：${Object.keys(grouped).length}\n\n`;
+    md += `---\n\n`;
+    Object.entries(grouped).forEach(([section, list]) => {
+      md += `## ${section}\n\n`;
+      md += `共 ${list.length} 个疑问\n\n`;
+      list.forEach((q, idx) => {
+        md += `### ${idx + 1}. ${q.title}\n\n`;
+        md += `- 节点 ID：\`${q.id}\`\n`;
+        md += `- 标记时间：${this.formatTime(q.ts)}\n\n`;
+        md += `**疑问内容**：\n\n`;
+        md += `> ${q.text.split('\n').join('\n> ')}\n\n`;
+        md += `---\n\n`;
+      });
+    });
+    md += `\n> 由 DemoForge 全量技术细节遍历工具自动生成\n`;
+    return { md, count: entries.length, sections: Object.keys(grouped).length };
+  },
+  setupTOC() {
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const sections = Array.from(tocLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const id = '#' + e.target.id;
+          const active = document.querySelector(`.toc-list a[href="${id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => s && observer.observe(s));
+  },
+  setupScrollProgress() {
+    const bar = document.getElementById('nav-progress-bar');
+    const text = document.getElementById('read-progress');
+    const update = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.round((h.scrollTop / max) * 100)) : 0;
+      bar.style.width = pct + '%';
+      text.textContent = `阅读进度 ${pct}%`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  },
+  setupFadeIn() {
+    const items = document.querySelectorAll('.section, .node');
+    items.forEach(el => el.classList.add('fade-in'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    items.forEach(el => observer.observe(el));
+  },
+  setupFAB() {
+    document.getElementById('export-fab').addEventListener('click', () => this.openExportModal());
+  },
+  setupModal() {
+    const modal = document.getElementById('export-modal');
+    document.getElementById('modal-close').addEventListener('click', () => this.closeExportModal());
+    modal.addEventListener('click', e => { if (e.target === modal) this.closeExportModal(); });
+    document.getElementById('modal-copy').addEventListener('click', () => this.copyExport());
+    document.getElementById('modal-download').addEventListener('click', () => this.downloadExport());
+    document.getElementById('modal-clear').addEventListener('click', () => this.clearAll());
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('show')) this.closeExportModal();
+    });
+  },
+  openExportModal() {
+    const result = this.buildExport();
+    const preview = document.getElementById('export-preview');
+    const stats = document.getElementById('modal-stats');
+    if (!result) {
+      stats.innerHTML = '';
+      preview.innerHTML = `<div class="empty-state"><h4>还没有标记任何疑问</h4><p>遇到「没搞懂」的节点就点击橙色按钮，写下你的疑问。<br>全部看完后回到这里一键导出。</p></div>`;
+    } else {
+      stats.innerHTML = `<span class="stat-pill">${result.count} 个疑问</span><span class="stat-pill">${result.sections} 个章节</span>`;
+      preview.textContent = result.md;
+    }
+    document.getElementById('export-modal').classList.add('show');
+  },
+  closeExportModal() {
+    document.getElementById('export-modal').classList.remove('show');
+  },
+  async copyExport() {
+    const result = this.buildExport();
+    if (!result) return;
+    try {
+      await navigator.clipboard.writeText(result.md);
+      const btn = document.getElementById('modal-copy');
+      const orig = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => btn.textContent = orig, 1800);
+    } catch (e) {
+      const ta = document.getElementById('export-preview');
+      const r = document.createRange();
+      r.selectNodeContents(ta);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.execCommand('copy');
+      sel.removeAllRanges();
+    }
+  },
+  downloadExport() {
+    const result = this.buildExport();
+    if (!result) return;
+    const blob = new Blob([result.md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const pad = n => String(n).padStart(2, '0');
+    const d = new Date();
+    const fname = `demoforge-questions-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.md`;
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  },
+  clearAll() {
+    if (!confirm('确定要清空全部疑问吗？此操作不可恢复。')) return;
+    this.questions = {};
+    localStorage.removeItem(QUESTIONS_KEY);
+    this.renderAll();
+    this.restoreQuestionsUI();
+    this.setupFadeIn();
+    this.updateBadge();
+    this.openExportModal();
+  }
+};
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const node = btn.closest('.node');
+  if (!node) return;
+  const id = node.dataset.nodeId;
+  if (action === 'toggle-doubt') {
+    const wasActive = node.classList.contains('active-doubt');
+    document.querySelectorAll('.node.active-doubt').forEach(n => n.classList.remove('active-doubt'));
+    if (!wasActive) {
+      node.classList.add('active-doubt');
+      const ta = node.querySelector('.node-doubt textarea');
+      if (ta) setTimeout(() => ta.focus(), 50);
+    }
+  } else if (action === 'cancel-doubt') {
+    node.classList.remove('active-doubt');
+  } else if (action === 'save-doubt') {
+    APP.saveQuestion(id);
+    node.classList.remove('active-doubt');
+  } else if (action === 'edit-doubt') {
+    node.classList.add('active-doubt');
+    setTimeout(() => {
+      const ta = node.querySelector('.node-doubt textarea');
+      if (ta) { ta.focus(); ta.select(); }
+    }, 50);
+  } else if (action === 'delete-doubt') {
+    if (confirm('删除这个疑问？')) APP.deleteQuestion(id);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    const active = document.querySelector('.node.active-doubt');
+    if (active) {
+      APP.saveQuestion(active.dataset.nodeId);
+      active.classList.remove('active-doubt');
+    }
+  }
+});
+
+APP.init();
+</script>
+
+</body>
+</html>
+

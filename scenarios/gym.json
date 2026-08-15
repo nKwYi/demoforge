@@ -1,0 +1,44 @@
+{
+  "id": "gym",
+  "scenario_id": "gym",
+  "client_id": "FitPulse-2026",
+  "title": "FitPulse high-end chain gym training app hi-fi prototype",
+  "customer": {
+    "name": "FitPulse 高端连锁健身房",
+    "owner": "Li",
+    "environment": "投资人路演"
+  },
+  "brief": {
+    "raw_text": "高端连锁健身房客户，要做训练 App 高保真原型。目标用户是 25-40 岁白领。需要首页（今日训练）、训练详情、视频播放、个人中心、进度统计 5 个页面。iOS 17 风格，大圆角，毛玻璃卡片。活力橙 + 深灰。数据用 mock 即可，明天早上给投资人路演。",
+    "context": {
+      "industry": "consumer",
+      "scenario": "投资人路演",
+      "urgency": "30 分钟内"
+    }
+  },
+  "preferences": {
+    "style": "glassmorphism",
+    "color_mood": "orange",
+    "framework": "nextjs",
+    "must_use_shadcn": true
+  },
+  "data_models": [
+    {"name": "User", "fields": ["id", "name", "level", "joinDate"]},
+    {"name": "Workout", "fields": ["id", "name", "duration", "calories", "category"]},
+    {"name": "Exercise", "fields": ["id", "workoutId", "name", "sets", "reps"]},
+    {"name": "Progress", "fields": ["id", "userId", "date", "weight", "bodyFat"]}
+  ],
+  "page_hints": [
+    {"name": "首页", "path": "/home", "key_components": ["Card", "Button"]},
+    {"name": "训练", "path": "/workout", "key_components": ["Video", "List"]},
+    {"name": "训练详情", "path": "/workout/:id", "key_components": ["Video", "Progress"]},
+    {"name": "进度", "path": "/progress", "key_components": ["Chart", "DataTable"]},
+    {"name": "我的", "path": "/me", "key_components": ["Card", "Avatar"]}
+  ],
+  "expected_delivery": {
+    "brand": "FitPulse",
+    "vercel_slug": "fitpulse",
+    "preview_url_pattern": "https://fitpulse-XXXXXX.vercel.app",
+    "preview_cdn_pattern": "https://cdn.fitpulse.example.com"
+  }
+}
