@@ -1,6 +1,21 @@
-# DemoForge Zero AgentTeams 最小 Demo
+# DemoForge — 6 Agent × 6 Skill 自动化 Demo 工厂
 
-> **GOAI Agent Infra 赛道 · 独立参赛方案**
+> **GOAI · Agent Infra 赛道 · 独立参赛方案**
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
+[![Status](https://img.shields.io/badge/Status-Competition_Ready-success.svg)](#)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-nkwyi.github.io%2Fdemoforge-blueviolet.svg)](https://nkwyi.github.io/demoforge/demoforge.html)
+[![Repo](https://img.shields.io/badge/Repo-github.com%2FnKwYi%2Fdemoforge-181717.svg?logo=github)](https://github.com/nKwYi/demoforge)
+
+[**🚀 在线 Demo (Live)**](https://nkwyi.github.io/demoforge/demoforge.html) · [**📦 仓库**](https://github.com/nKwYi/demoforge) · [**📑 技术细节全文档**](demoforge.html) · [**📜 运行手册**](at/AGENTTEAMS_RUNBOOK.md)
+
+![DemoForge Hero](docs/screenshots/hero.jpg)
+
+> **TL;DR（200 字简介）**
+> DemoForge 把 FDE 工程师「现场出 demo」的能力封装为标准化的 Agent 协作流程：6 个业务 Agent 全职责分工、6 个 Skill 全参数化（品牌/行业/视觉风格/配色），客户口述需求 → 30 分钟 → 拿到可访问的高保真原型 URL。10 个跨行业场景全跑通（奶茶/健身/SaaS/教育/医疗/金融/租房/旅行/物流/社区），零外部 Python 依赖，纯 stdlib + python-pptx（仅交付物）。技术栈：Python 3.8+ / 原生 HTML+CSS+JS / Mock HTTP 工具网关 / GitHub Pages 一键部署。完整运行手册 + 12 节 152 节点技术细节全文档见仓库。
+
+---
 
 这是一个面向初赛提交的最小可运行 demo。用户只提供客户的口述需求和少量初始上下文，AgentTeams 中的 6 个业务 LLM Agent（Manager + 5 Worker）通过 HTTP mock 工具网关主动查询客户简报、参考设计、mock API 和部署数据；创建 Team 时由 manager 创建独立 TeamLeader Worker `demoforge-leader` 负责调度协作，完成零人工 30 分钟 demo 闭环。
 
@@ -13,6 +28,23 @@
 2. Worker 在 Docker 中也能通过 HTTP 工具网关主动取证，不依赖宿主机目录。
 3. 三个不同行业的客户需求分三次独立处理，贴近真实现场演示节奏。
 4. 6 个 Skill 全部参数化（`brand` / `vercel_slug` / `style` / `color_mood`），同一套代码可应对 C 端 H5 / 移动 App / B 端 SaaS 三种类型。
+
+## 🎯 10 场景已跑通（e2e 验证）
+
+| # | 行业 | 客户代号 | 风格 | 配色 | e2e 交付 URL |
+|---|---|---|---|---|---|
+| 1 | C 端 H5 | boba — 奶茶店会员 | 毛玻璃 | 橙 | https://bobago-59c168ef.vercel.app |
+| 2 | 移动 App | gym — 健身房训练 | 毛玻璃 | 橙 | https://fitpulse-afdc1bcb.vercel.app |
+| 3 | B 端 SaaS | saas — 跨境电商后台 | 新拟态 | 蓝紫 | https://globalgo-2bc8d214.vercel.app |
+| 4 | 教育 | edu — 在线学习 | 新拟态 | 紫 | https://learnflow-7a5dfad9.vercel.app |
+| 5 | 医疗 | health — 互联网医院 | 极简 | 蓝 | https://medicare-095e488d.vercel.app |
+| 6 | 金融 | finance — 财富管理 | 毛玻璃 | 橙 | https://wealthnest-b570d80f.vercel.app |
+| 7 | 租房 | rental — 长租公寓 | 新拟态 | 蓝 | https://homebase-149b0b4a.vercel.app |
+| 8 | 旅行 | travel — 周末游 | 扁平 | 橙 | https://voyago-bdae67c4.vercel.app |
+| 9 | 物流 | logistics — 货运跟踪 | 毛玻璃 | 蓝 | https://trackpilot-798fad51.vercel.app |
+| 10 | 社区 | community — 邻里 | 新拟态 | 橙 | https://hearth-f605e82b.vercel.app |
+
+> 所有 URL 均为 `e2e_runner.py --time-scale=0` 一键产出，纯净无 "demoforge" 残留；详见 `output/<slug>_delivery.json` 10 份交付物。
 
 ## Demo 场景
 
