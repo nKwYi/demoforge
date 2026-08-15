@@ -1,0 +1,124 @@
+{
+  "prd": {
+    "name": "WealthNest 个人理财",
+    "pages": [
+      {
+        "name": "登录",
+        "path": "/login",
+        "keyComponents": [
+          "Input",
+          "Button"
+        ]
+      },
+      {
+        "name": "订单管理",
+        "path": "/orders",
+        "keyComponents": [
+          "DataTable",
+          "Filter"
+        ]
+      },
+      {
+        "name": "商品管理",
+        "path": "/products",
+        "keyComponents": [
+          "DataTable",
+          "Form"
+        ]
+      },
+      {
+        "name": "数据报表",
+        "path": "/analytics",
+        "keyComponents": [
+          "Chart",
+          "DataTable"
+        ]
+      },
+      {
+        "name": "设置",
+        "path": "/settings",
+        "keyComponents": [
+          "Form",
+          "Switch"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "glassmorphism",
+    "colorMood": "orange",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#f97316",
+      "primary_hover": "#c2410c",
+      "primary_50": "#fff7ed",
+      "primary_100": "#ffedd5",
+      "primary_900": "#7c2d12",
+      "bg": "#0f172a",
+      "surface": "#ffffff",
+      "surface_translucent": "rgba(255, 255, 255, 0.15)",
+      "text": "#ffffff",
+      "text_muted": "rgba(255, 255, 255, 0.6)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "accent": "#f97316",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32,
+        48
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "radii": [
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "shadows": [
+      "0 4px 30px rgba(0, 0, 0, 0.1)",
+      "0 8px 32px rgba(0, 0, 0, 0.15)",
+      "inset 0 1px 0 rgba(255, 255, 255, 0.3)"
+    ]
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://wealthnest-b570d80f.vercel.app",
+  "deployTime": "0.1s"
+}

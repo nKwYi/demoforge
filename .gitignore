@@ -13,10 +13,9 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Build / dist
+# Build / dist (keep source ZIPs we deliver, but not build_zip.py outputs)
 build/
 dist/
-*.zip
 *.tar.gz
 *.whl
 
@@ -43,20 +42,20 @@ Thumbs.db
 *.log
 logs/
 
-# Output (keep samples, ignore generated)
-output/*_delivery.json
-!output/.gitkeep
+# Output samples — keep as part of repo
+# (10 sample delivery JSONs ship in output/ for reviewers)
 
 # Debug / temp
 _trash_debug/
 _dbg*.py
 _db*.py
 _*.py
-!_smoke.py
-!_verify_outputs.py
-_inspect_html.py
-_html_sections.txt
-_smoke_out.txt
+!smoke.py
+!verify_outputs.py
+!build_zip.py
+_*.txt
+_*.log
+_*.md
 
 # AgentTeams runtime
 *.pid

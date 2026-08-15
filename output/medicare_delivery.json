@@ -1,0 +1,116 @@
+{
+  "prd": {
+    "name": "MediCare 互联网医院",
+    "pages": [
+      {
+        "name": "登录",
+        "path": "/login",
+        "keyComponents": [
+          "Input",
+          "Button"
+        ]
+      },
+      {
+        "name": "订单管理",
+        "path": "/orders",
+        "keyComponents": [
+          "DataTable",
+          "Filter"
+        ]
+      },
+      {
+        "name": "商品管理",
+        "path": "/products",
+        "keyComponents": [
+          "DataTable",
+          "Form"
+        ]
+      },
+      {
+        "name": "数据报表",
+        "path": "/analytics",
+        "keyComponents": [
+          "Chart",
+          "DataTable"
+        ]
+      },
+      {
+        "name": "设置",
+        "path": "/settings",
+        "keyComponents": [
+          "Form",
+          "Switch"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "minimalist",
+    "colorMood": "blue",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#3b82f6",
+      "primary_hover": "#1d4ed8",
+      "primary_50": "#eff6ff",
+      "primary_100": "#dbeafe",
+      "primary_900": "#1e3a8a",
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface_translucent": "rgba(255, 255, 255, 1.0)",
+      "text": "#1e3a8a",
+      "text_muted": "#1d4ed8",
+      "border": "#dbeafe",
+      "accent": "#3b82f6",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 500
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ],
+    "radii": [
+      0,
+      2,
+      4
+    ],
+    "shadows": []
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://medicare-095e488d.vercel.app",
+  "deployTime": "0.1s"
+}

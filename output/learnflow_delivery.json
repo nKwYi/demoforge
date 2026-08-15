@@ -1,0 +1,121 @@
+{
+  "prd": {
+    "name": "LearnFlow 在线教育",
+    "pages": [
+      {
+        "name": "登录",
+        "path": "/login",
+        "keyComponents": [
+          "Input",
+          "Button"
+        ]
+      },
+      {
+        "name": "订单管理",
+        "path": "/orders",
+        "keyComponents": [
+          "DataTable",
+          "Filter"
+        ]
+      },
+      {
+        "name": "商品管理",
+        "path": "/products",
+        "keyComponents": [
+          "DataTable",
+          "Form"
+        ]
+      },
+      {
+        "name": "数据报表",
+        "path": "/analytics",
+        "keyComponents": [
+          "Chart",
+          "DataTable"
+        ]
+      },
+      {
+        "name": "设置",
+        "path": "/settings",
+        "keyComponents": [
+          "Form",
+          "Switch"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "neomorphism",
+    "colorMood": "purple",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#a855f7",
+      "primary_hover": "#7e22ce",
+      "primary_50": "#faf5ff",
+      "primary_100": "#ede9fe",
+      "primary_900": "#581c87",
+      "bg": "#e0e5ec",
+      "surface": "#e0e5ec",
+      "surface_translucent": "rgba(224, 229, 236, 1.0)",
+      "text": "#581c87",
+      "text_muted": "#7e22ce",
+      "border": "#ede9fe",
+      "accent": "#a855f7",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        18,
+        24,
+        32
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 600
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32
+    ],
+    "radii": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "shadows": [
+      "8px 8px 16px rgba(0, 0, 0, 0.12)",
+      "-8px -8px 16px rgba(255, 255, 255, 0.9)",
+      "4px 4px 8px rgba(0, 0, 0, 0.08)"
+    ]
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://learnflow-7a5dfad9.vercel.app",
+  "deployTime": "0.1s"
+}

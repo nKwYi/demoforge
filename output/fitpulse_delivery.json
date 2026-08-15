@@ -1,0 +1,124 @@
+{
+  "prd": {
+    "name": "FitPulse 高端连锁健身房",
+    "pages": [
+      {
+        "name": "首页",
+        "path": "/home",
+        "keyComponents": [
+          "Card",
+          "Button"
+        ]
+      },
+      {
+        "name": "训练",
+        "path": "/workout",
+        "keyComponents": [
+          "Video",
+          "List"
+        ]
+      },
+      {
+        "name": "训练详情",
+        "path": "/workout/:id",
+        "keyComponents": [
+          "Video",
+          "Progress"
+        ]
+      },
+      {
+        "name": "进度",
+        "path": "/progress",
+        "keyComponents": [
+          "Chart",
+          "DataTable"
+        ]
+      },
+      {
+        "name": "我的",
+        "path": "/me",
+        "keyComponents": [
+          "Card",
+          "Avatar"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "glassmorphism",
+    "colorMood": "orange",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#f97316",
+      "primary_hover": "#c2410c",
+      "primary_50": "#fff7ed",
+      "primary_100": "#ffedd5",
+      "primary_900": "#7c2d12",
+      "bg": "#0f172a",
+      "surface": "#ffffff",
+      "surface_translucent": "rgba(255, 255, 255, 0.15)",
+      "text": "#ffffff",
+      "text_muted": "rgba(255, 255, 255, 0.6)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "accent": "#f97316",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32,
+        48
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "radii": [
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "shadows": [
+      "0 4px 30px rgba(0, 0, 0, 0.1)",
+      "0 8px 32px rgba(0, 0, 0, 0.15)",
+      "inset 0 1px 0 rgba(255, 255, 255, 0.3)"
+    ]
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://fitpulse-afdc1bcb.vercel.app",
+  "deployTime": "0.1s"
+}

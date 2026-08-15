@@ -1,0 +1,116 @@
+{
+  "prd": {
+    "name": "BoBaGo 连锁奶茶店",
+    "pages": [
+      {
+        "name": "登录",
+        "path": "/login",
+        "keyComponents": [
+          "Input",
+          "Button"
+        ]
+      },
+      {
+        "name": "菜单",
+        "path": "/menu",
+        "keyComponents": [
+          "Card",
+          "List"
+        ]
+      },
+      {
+        "name": "下单",
+        "path": "/order",
+        "keyComponents": [
+          "Form",
+          "Button"
+        ]
+      },
+      {
+        "name": "积分",
+        "path": "/points",
+        "keyComponents": [
+          "DataTable",
+          "Card"
+        ]
+      },
+      {
+        "name": "门店",
+        "path": "/stores",
+        "keyComponents": [
+          "Map",
+          "List"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "minimalist",
+    "colorMood": "green",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#22c55e",
+      "primary_hover": "#15803d",
+      "primary_50": "#f0fdf4",
+      "primary_100": "#dcfce7",
+      "primary_900": "#14532d",
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "surface_translucent": "rgba(255, 255, 255, 1.0)",
+      "text": "#14532d",
+      "text_muted": "#15803d",
+      "border": "#dcfce7",
+      "accent": "#22c55e",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 500
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96
+    ],
+    "radii": [
+      0,
+      2,
+      4
+    ],
+    "shadows": []
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://bobago-59c168ef.vercel.app",
+  "deployTime": "0.1s"
+}

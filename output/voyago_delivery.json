@@ -1,0 +1,120 @@
+{
+  "prd": {
+    "name": "Voyago 旅行规划",
+    "pages": [
+      {
+        "name": "登录",
+        "path": "/login",
+        "keyComponents": [
+          "Input",
+          "Button"
+        ]
+      },
+      {
+        "name": "订单管理",
+        "path": "/orders",
+        "keyComponents": [
+          "DataTable",
+          "Filter"
+        ]
+      },
+      {
+        "name": "商品管理",
+        "path": "/products",
+        "keyComponents": [
+          "DataTable",
+          "Form"
+        ]
+      },
+      {
+        "name": "数据报表",
+        "path": "/analytics",
+        "keyComponents": [
+          "Chart",
+          "DataTable"
+        ]
+      },
+      {
+        "name": "设置",
+        "path": "/settings",
+        "keyComponents": [
+          "Form",
+          "Switch"
+        ]
+      }
+    ],
+    "userFlows": [
+      {
+        "name": "main",
+        "steps": [
+          "navigate",
+          "interact"
+        ]
+      }
+    ],
+    "style": "flat",
+    "colorMood": "orange",
+    "dataMode": "mock",
+    "deployTarget": "vercel"
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#f97316",
+      "primary_hover": "#c2410c",
+      "primary_50": "#fff7ed",
+      "primary_100": "#ffedd5",
+      "primary_900": "#7c2d12",
+      "bg": "#ffffff",
+      "surface": "#fff7ed",
+      "surface_translucent": "rgba(255, 247, 237, 1.0)",
+      "text": "#7c2d12",
+      "text_muted": "#c2410c",
+      "border": "#ffedd5",
+      "accent": "#f97316",
+      "danger": "#ef4444",
+      "success": "#22c55e",
+      "warning": "#f59e0b"
+    },
+    "typography": {
+      "fontFamily": "Inter",
+      "scale": [
+        12,
+        14,
+        16,
+        20,
+        24,
+        32,
+        48
+      ],
+      "weight": {
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      }
+    },
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ],
+    "radii": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "shadows": [
+      "0 1px 2px rgba(0, 0, 0, 0.05)"
+    ]
+  },
+  "componentCount": 15,
+  "apiRoutes": 20,
+  "fileCount": 100,
+  "qaResult": "fail",
+  "previewUrl": "https://voyago-bdae67c4.vercel.app",
+  "deployTime": "0.1s"
+}
