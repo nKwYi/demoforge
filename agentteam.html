@@ -277,6 +277,79 @@
   }
   .controls select:hover { border-color: var(--border-strong); background-color: var(--surface); }
   .controls select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29,29,31,0.08); }
+
+  /* ---------- Custom dropdown (replaces native <select>) ---------- */
+  .select { position: relative; flex: 1; min-width: 240px; }
+  .select-trigger {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 14px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 14px; font-family: inherit;
+    cursor: pointer; text-align: left;
+    transition: all 0.3s var(--smooth);
+  }
+  .select-trigger:hover { border-color: var(--border-strong); background: var(--surface); }
+  .select-trigger:focus,
+  .select.open .select-trigger {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29,29,31,0.08);
+    background: var(--surface);
+  }
+  .select-value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .select-chevron {
+    flex-shrink: 0;
+    color: var(--text-2);
+    transition: transform 0.4s var(--silk);
+  }
+  .select.open .select-chevron { transform: rotate(180deg); }
+  .select-menu {
+    position: absolute;
+    top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.02);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 0.4s var(--silk), transform 0.4s var(--silk);
+    z-index: 100;
+    max-height: 340px;
+    overflow-y: auto;
+  }
+  .select.open .select-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .select-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s var(--smooth), color 0.2s var(--smooth);
+    font-size: 14px; color: var(--text);
+    user-select: none;
+  }
+  .select-option:hover { background: var(--bg-2); }
+  .select-option.selected { background: var(--bg-2); }
+  .select-option.active { background: var(--bg-2); }
+  .select-option-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .select-check {
+    flex-shrink: 0;
+    color: var(--text);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.25s var(--smooth), transform 0.25s var(--silk);
+  }
+  .select-option.selected .select-check { opacity: 1; transform: scale(1); }
   .btn {
     padding: 11px 22px; border: 0; border-radius: 10px;
     background: var(--accent); color: var(--accent-fg);
@@ -602,6 +675,9 @@
     <symbol id="i-message-square" viewBox="0 0 24 24">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
     <symbol id="i-cloud-upload" viewBox="0 0 24 24">
       <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
       <path d="M12 12v9"/>
@@ -653,18 +729,13 @@
         <svg class="ico ico-sm"><use href="#i-message-square"/></svg>
         客户需求
       </label>
-      <select id="scenario">
-        <option value="boba">boba — C 端 H5 · 奶茶店会员系统（毛玻璃 / 橙）</option>
-        <option value="gym">gym — 移动 App · 健身房训练高保真（毛玻璃 / 橙）</option>
-        <option value="saas">saas — B 端 SaaS · 跨境电商后台（新拟态 / 蓝紫）</option>
-        <option value="edu">edu — 教育 · 在线学习平台（新拟态 / 紫）</option>
-        <option value="health">health — 医疗 · 互联网医院（极简 / 蓝）</option>
-        <option value="finance">finance — 金融 · 财富管理（毛玻璃 / 橙）</option>
-        <option value="rental">rental — 租房 · 长租公寓（新拟态 / 蓝）</option>
-        <option value="travel">travel — 旅行 · 周末游（扁平 / 橙）</option>
-        <option value="logistics">logistics — 物流 · 货运跟踪（毛玻璃 / 蓝）</option>
-        <option value="community">community — 社区 · 邻里互动（新拟态 / 橙）</option>
-      </select>
+      <div class="select" id="scenarioSelect" data-value="boba">
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="select-value">boba — C 端 H5 · 奶茶店会员系统（毛玻璃 / 橙）</span>
+          <svg class="ico ico-sm select-chevron"><use href="#i-chevron-down"/></svg>
+        </button>
+        <ul class="select-menu" role="listbox" aria-label="客户需求"></ul>
+      </div>
       <button class="btn" id="runBtn">
         <svg class="ico ico-sm"><use href="#i-play"/></svg>
         跑一遍 Demo
@@ -980,6 +1051,96 @@ function logSys(msg) { logLine('SYS', 'tag-sys', msg); }
 const AGENT_TAGS = { 'manager': 'mgr', 'designer': 'des', 'backend-mock': 'bak', 'frontend': 'fnt', 'qa-reviewer': 'qa', 'devops': 'dvo' };
 function tagFor(agentId) { return 'tag-' + (AGENT_TAGS[agentId] || 'sys'); }
 
+// ----- Custom dropdown (replaces native <select>) -----
+function setupScenarioSelect() {
+  const root = document.getElementById('scenarioSelect');
+  const trigger = root.querySelector('.select-trigger');
+  const valueEl = root.querySelector('.select-value');
+  const menu = root.querySelector('.select-menu');
+  const entries = Object.entries(SCENARIOS);
+
+  // Populate menu
+  menu.innerHTML = entries.map(([key, data], i) => `
+    <li class="select-option${key === root.dataset.value ? ' selected' : ''}${i === 0 ? ' active' : ''}"
+        role="option" data-value="${key}" aria-selected="${key === root.dataset.value}">
+      <span class="select-option-label">${key} — ${data.tag}</span>
+      <svg class="ico ico-sm select-check"><use href="#i-check"/></svg>
+    </li>
+  `).join('');
+
+  // Set initial label
+  const initial = entries.find(([k]) => k === root.dataset.value) || entries[0];
+  valueEl.textContent = `${initial[0]} — ${initial[1].tag}`;
+
+  let activeIdx = 0;
+
+  function open()  { root.classList.add('open'); trigger.setAttribute('aria-expanded', 'true'); }
+  function close() { root.classList.remove('open'); trigger.setAttribute('aria-expanded', 'false'); }
+  function isOpen() { return root.classList.contains('open'); }
+
+  function setActive(idx) {
+    const opts = menu.querySelectorAll('.select-option');
+    opts.forEach(o => o.classList.remove('active'));
+    if (idx >= 0 && idx < opts.length) {
+      opts[idx].classList.add('active');
+      activeIdx = idx;
+      // scroll into view
+      opts[idx].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function selectValue(key) {
+    const entry = entries.find(([k]) => k === key);
+    if (!entry) return;
+    root.dataset.value = key;
+    valueEl.textContent = `${entry[0]} — ${entry[1].tag}`;
+    menu.querySelectorAll('.select-option').forEach(o => {
+      const sel = o.dataset.value === key;
+      o.classList.toggle('selected', sel);
+      o.setAttribute('aria-selected', sel ? 'true' : 'false');
+    });
+    close();
+  }
+
+  // Toggle on trigger click
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (isOpen()) close();
+    else { open(); setActive(entries.findIndex(([k]) => k === root.dataset.value) || 0); }
+  });
+
+  // Option click
+  menu.addEventListener('click', (e) => {
+    const opt = e.target.closest('.select-option');
+    if (!opt) return;
+    selectValue(opt.dataset.value);
+  });
+
+  // Keyboard nav
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (!isOpen()) open();
+      setActive(entries.findIndex(([k]) => k === root.dataset.value) || 0);
+    } else if (e.key === 'Escape') {
+      close();
+    }
+  });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(activeIdx + 1, entries.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(activeIdx - 1, 0)); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (activeIdx >= 0) selectValue(entries[activeIdx][0]); }
+    else if (e.key === 'Escape') { close(); trigger.focus(); }
+  });
+  // Make menu focusable
+  menu.tabIndex = -1;
+
+  // Click outside closes
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !root.contains(e.target)) close();
+  });
+}
+
 // ----- Run demo -----
 let running = false;
 async function runDemo() {
@@ -989,7 +1150,7 @@ async function runDemo() {
   document.getElementById('result').classList.remove('show');
   consoleEl().innerHTML = '';
 
-  const sc = document.getElementById('scenario').value;
+  const sc = document.getElementById('scenarioSelect').dataset.value;
   const data = SCENARIOS[sc];
 
   logSys(`> team leader demoforge-leader 接收客户需求: "${sc}" (${data.tag})`);
@@ -1050,6 +1211,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 // ----- Boot -----
 renderTeam();
 renderSkills();
+setupScenarioSelect();
 
 // Reveal deliverable cards
 requestAnimationFrame(() => {
