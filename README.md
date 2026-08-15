@@ -167,12 +167,31 @@ demoforge/
 │   ├── create_demoforge_team.md
 │   └── run_demo_scenario.md
 │
-├── docs/                              ← 预留：方案说明、Q&A
-├── assets/                            ← 预留：截图、图表
+├── docs/                              ← 方案说明、Q&A、截图
+│   ├── PROJECT.md
+│   ├── SCENARIOS_CATALOG.md
+│   ├── AGENT_PROMPTS.md
+│   ├── SKILL_PROMPTS.md
+│   ├── PRD_TEMPLATE.md
+│   ├── MANAGER_INTERVIEW_QUESTIONS.md
+│   ├── HOW_TO_ADD_NEW_PROJECT.md
+│   └── screenshots/
+│       └── hero.jpg                   ← ⭐ README 顶部 hero 图
+│
+├── CHANGELOG.md                       ← ⭐ 版本变更日志
+├── CONTRIBUTING.md                    ← ⭐ 贡献者指南
+├── .github/                           ← ⭐ 社区健康文件
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+├── assets/                            ← 预留：补充资源
 └── output/                            ← e2e 跑出来的交付物 JSON
     ├── bobago_delivery.json
     ├── fitpulse_delivery.json
-    └── globalgo_delivery.json
+    ├── globalgo_delivery.json
+    └── ... 7 more (<slug>_delivery.json)
 ```
 
 ## 后续替换点
@@ -190,3 +209,11 @@ demoforge/
 Apache 2.0 — 详见 [LICENSE](LICENSE)。
 
 Copyright 2026 DemoForge Authors.
+
+## 变更日志
+
+详见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 贡献
+
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。欢迎 issue / PR。
