@@ -5,10 +5,10 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
 [![Status](https://img.shields.io/badge/Status-Competition_Ready-success.svg)](#)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-nkwyi.github.io%2Fdemoforge-blueviolet.svg)](https://nkwyi.github.io/demoforge/demoforge.html)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-nkwyi.github.io%2Fdemoforge-blueviolet.svg)](https://nkwyi.github.io/demoforge/agentteam.html)
 [![Repo](https://img.shields.io/badge/Repo-github.com%2FnKwYi%2Fdemoforge-181717.svg?logo=github)](https://github.com/nKwYi/demoforge)
 
-[**🚀 在线 Demo (Live)**](https://nkwyi.github.io/demoforge/demoforge.html) · [**📦 仓库**](https://github.com/nKwYi/demoforge) · [**📑 技术细节全文档**](demoforge.html) · [**📜 运行手册**](at/AGENTTEAMS_RUNBOOK.md)
+[**🚀 AgentTeam Live Demo**](https://nkwyi.github.io/demoforge/agentteam.html) · [**📦 仓库**](https://github.com/nKwYi/demoforge) · [**📑 技术细节全文档**](demoforge.html) · [**📜 运行手册**](at/AGENTTEAMS_RUNBOOK.md)
 
 ![DemoForge Hero](docs/screenshots/hero.jpg)
 
@@ -121,7 +121,8 @@ demoforge/
 ├── e2e_runner.py                      ← 端到端多项目验证
 ├── _smoke.py                          ← 独立 smoke test
 ├── _verify_outputs.py                 ← 交付物 JSON 校验
-├── demoforge.html                     ← ⭐ 12 节、152 节点主展示页
+├── demoforge.html                     ← 12 节、152 节点技术细节全文档（给评审读）
+├── agentteam.html                     ← ⭐ 6 Agent × 6 Skill 协作可视化（比赛主 demo）
 │
 ├── agents/                            ← 6 Agent Identity
 │   ├── manager/Agent.md
